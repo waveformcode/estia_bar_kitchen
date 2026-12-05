@@ -30,8 +30,8 @@
           <span class="header__toggle-line"></span>
         </button>
 
-        <a class="header__book link-more" href="#"
-          >Book<span class="header__book-more"> a table</span></a
+        <a class="header__book link-more" href="#" aria-label="Book a table"
+          >Book</a
         >
 
         <div class="header__menu">
@@ -60,19 +60,21 @@
             <li class="header__list-item">
               <a class="header__list-link" href="#visit">Visit</a>
             </li>
+            <li class="header__list-item header__list-item--lang">
+              <button
+                class="header__lang"
+                type="button"
+                data-lang="en"
+                aria-label="Language: English. Switch to Greek"
+              >
+                <span class="header__lang-option" aria-hidden="true">En</span>
+                <span class="header__lang-option" aria-hidden="true">El</span>
+              </button>
+            </li>
           </ul>
           <div class="header__right">
-            <button
-              class="header__lang"
-              type="button"
-              data-lang="en"
-              aria-label="Language: English. Switch to Greek"
-            >
-              <span class="header__lang-option" aria-hidden="true">En</span>
-              <span class="header__lang-option" aria-hidden="true">El</span>
-            </button>
             <div class="header__button">
-              <a class="link-more" href="#">Book a table</a>
+              <a class="link-more" href="#">Book</a>
             </div>
           </div>
         </div>

@@ -61,7 +61,7 @@
     0.7rem + 0.1vw,
     0.8rem
   ); /* λεζάντες, μικρά γράμματα */
-  --fs-restaurant-links: clamp(3rem, 2.915rem + 0.43vw, 3.5rem);
+  --fs-restaurant-links: clamp(2rem, 1.43rem + 2.33vw, 3.3rem);
   --fs-menu: clamp(1.5rem, 0.5rem + 6vw, 2.5rem);
   --fs-menu-lang: clamp(1rem, 0.85rem + 0.8vw, 1.2rem);
   --ls-small: 0.03em;
@@ -586,7 +586,7 @@ img {
 } /* #endregion */
 
 /* ========== 1000px ========== */
-@media (max-width: 1240px) {
+@media (max-width: 1000px) {
   /* ========== KITCHEN ========== */
   /* #region */
   .kitchen__wrapper {
@@ -613,8 +613,11 @@ img {
   .kitchen__figure--small {
     width: 100%;
   }
-}
-/* #endregion */
+  .kitchen__list {
+    max-width: none;
+  }
+} /* #endregion */
+
 /* ========== 1240 ========== */
 /* #region */
 @media (max-width: 1240px) {

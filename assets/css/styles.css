@@ -47,7 +47,7 @@
   --font-bk: "EstiaBK", "Hibana", sans-serif;
 
   /* font sizes: clamp(min, preferred, max) */
-  --fs-title: clamp(3.5rem, 17vw, 8rem);
+  --fs-title: clamp(3rem, 1.571rem + 7.14vw, 8rem);
   --fs-hero-intro: clamp(1rem, 0.73rem + 1.74vw, 2.3rem);
 
   --fs-paragraph: clamp(1rem, 0.849rem + 0.26vw, 1.2rem);
@@ -73,6 +73,7 @@
   --lh-medium: 1.3;
   --lh-large: 1.5;
   --lh-xlarge: 2;
+  --lh-xxlarge: 3;
   --nav-h: 4.5rem;
   --btn-min-w: 9.5rem;
   --padding-inline: clamp(1rem, 10vw, 4rem);
@@ -89,7 +90,7 @@ body {
 }
 
 section {
-  padding-bottom: 15rem;
+  padding-bottom: 8rem;
 }
 
 h1,
@@ -109,7 +110,14 @@ img {
   object-fit: cover;
 }
 
+.kicker {
+  font-family: var(--font-bk);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
 /* ========== BUTTONS ========== */
+/* #region */
 .main-button {
   background-color: var(--color-blue);
   color: var(--color-paper);
@@ -140,6 +148,33 @@ img {
   min-width: var(--btn-min-w);
   text-align: center;
 }
+
+.link-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.9rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-large);
+  font-size: var(--fs-small);
+  color: var(--color-ink);
+  transform: color 0.3s ease-in-out;
+}
+
+.link-more::after {
+  content: "";
+  display: flex;
+  background-color: #006ba3;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.link-more:hover {
+  color: var(--color-blue);
+} /* #endregion */
 
 /* ========== HEADER ========== */
 /* #region */
@@ -401,19 +436,6 @@ img {
   text-decoration: none;
 }
 
-.link-more {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding-block: 0.9rem;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: var(--ls-medium);
-  font-size: var(--fs-small);
-  color: var(--color-ink);
-}
-
 .link-more::before {
   content: "";
   position: absolute;
@@ -465,15 +487,6 @@ img {
   font-family: var(--font-hibana);
   font-weight: 400;
   color: var(--color-ink-soft);
-}
-
-.restaurant__link::after {
-  content: "";
-  display: flex;
-  background-color: #006ba3;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
 }
 
 .restaurant__verse {
@@ -530,12 +543,7 @@ img {
 }
 
 .kitchen__item {
-  transition: transform 0.2s ease;
   border-bottom: 1px solid var(--color-line);
-}
-
-.kitchen__item:hover {
-  transform: translateX(1em);
 }
 
 .kitchen__link {
@@ -544,12 +552,15 @@ img {
   font-size: var(--fs-restaurant-links);
   font-family: var(--font-regand-light);
   font-weight: 300;
-  transition: color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
   line-height: var(--lh-xlarge);
 }
 
 .kitchen__link:hover {
   color: var(--color-blue);
+  transform: translateX(0.5em);
 }
 
 .kitchen__images {
@@ -585,6 +596,129 @@ img {
   color: var(--color-ink-soft);
 } /* #endregion */
 
+/* ========== OYSTERS & BUBBLES ========== */
+/* #region */
+.oysters-bubbles__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: var(--width-section);
+  padding: var(--padding-inline);
+  margin-inline: auto;
+  place-items: center;
+  column-gap: clamp(2rem, 5vw, 8rem);
+}
+
+.oysters-bubbles__img {
+  width: 70%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  justify-self: end;
+}
+
+.oysters-bubbles__content {
+  margin-top: auto;
+  justify-self: start;
+  width: 100%;
+}
+
+.oysters-bubbles__kicker {
+  color: var(--color-blue);
+  margin-left: 5rem;
+  rotate: 4deg;
+}
+
+.oysters-bubbles__title {
+  margin-bottom: 2rem;
+  font-size: clamp(3.5rem, 5vw, 8rem);
+}
+
+.oysters-bubbles__amp {
+  color: var(--color-blue);
+}
+
+.oysters-bubbles__list {
+  list-style: none;
+  margin-bottom: 2rem;
+  border-top: 1px solid var(--color-ink);
+}
+
+.oysters-bubbles__item {
+  display: block;
+  font-size: clamp(0.9375rem, 0.875rem + 0.08vw, 1rem);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-soft);
+  font-weight: 400;
+  letter-spacing: var(--ls-small);
+  line-height: var(--lh-large);
+  padding-block: 12px;
+} /* #endregion */
+
+/* ========== STEAK & LOBSTER ========== */
+/* #region */
+.steak-lobsters__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: var(--width-section);
+  padding: var(--padding-inline);
+  margin-inline: auto;
+  place-items: center;
+  column-gap: clamp(2rem, 5vw, 8rem);
+}
+
+.steak-lobsters__img {
+  width: 70%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  justify-self: start;
+}
+
+.steak-lobsters__content {
+  margin-top: auto;
+  justify-self: end;
+  width: 100%;
+}
+
+.steak-lobsters__title {
+  margin-bottom: 2rem;
+  font-size: clamp(3rem, 5vw, 8rem);
+}
+
+.steak-lobsters__kicker {
+  color: var(--color-red);
+  rotate: -4deg;
+  margin-bottom: 4rem;
+  display: none;
+}
+
+.steak-lobsters__amp {
+  color: var(--color-red);
+}
+
+.steak-lobsters__list {
+  list-style: none;
+  margin-bottom: 2rem;
+  border-top: 1px solid var(--color-ink);
+}
+
+.steak-lobsters__item {
+  display: block;
+  font-size: clamp(0.9375rem, 0.875rem + 0.08vw, 1rem);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-soft);
+  font-weight: 400;
+  letter-spacing: var(--ls-small);
+  line-height: var(--lh-large);
+  padding-block: 12px;
+}
+
+.steak-lobsters__link:hover {
+  color: var(--color-red);
+}
+
+.steak-lobsters__link::after {
+  background-color: var(--color-red);
+} /* #endregion */
+
 /* ========== 1000px ========== */
 @media (max-width: 1000px) {
   /* ========== KITCHEN ========== */
@@ -598,6 +732,28 @@ img {
   .estia-verse-crete {
     margin-left: auto;
     width: 80%;
+  }
+
+  .kitchen__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .kitchen__link::after {
+    content: "";
+    flex: none;
+    width: 0.4em;
+    height: 0.4em;
+    border-top: 2px solid var(--color-blue);
+    border-right: 2px solid var(--color-blue);
+    rotate: 45deg;
+    margin-right: 0.25em;
+  }
+
+  .kitchen__link:active {
+    color: var(--color-blue);
   }
 
   .kitchen__link:hover,
@@ -615,8 +771,19 @@ img {
   }
   .kitchen__list {
     max-width: none;
+  } /* #endregion */
+
+  /* ========== OYSTERS & BUBBLES ========== */
+  .oysters-bubbles__img {
+    width: 100%;
   }
-} /* #endregion */
+
+  /* ========== STEAK & LOBSTER ========== */
+  .steak-lobsters__img {
+    width: 100%;
+    margin-left: auto;
+  }
+}
 
 /* ========== 1240 ========== */
 /* #region */
@@ -937,6 +1104,96 @@ img {
     order: 3;
   }
   /* #endregion */
+
+  /* ========== OYSTERS & BUBBLES ========== */
+  /* #region */
+  .oysters-bubbles__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .oysters-bubbles__content {
+    margin-bottom: 2rem;
+    /*order: 1;*/
+    display: contents;
+  }
+
+  .oysters-bubbles__kicker {
+    rotate: -3deg;
+    order: 3;
+    margin-left: auto;
+    margin-bottom: 2rem;
+  }
+
+  .oysters-bubbles__title {
+    order: 1;
+  }
+
+  .oysters-bubbles__list {
+    order: 2;
+    width: 100%;
+  }
+
+  .oysters-bubbles__img {
+    margin-bottom: 2rem;
+    order: 4;
+    width: 100%;
+    margin-left: auto;
+    object-position: 50% 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .oysters-bubbles__link {
+    order: 6;
+  }
+
+  /* #endregion */
+
+  /* ========== STEAK & LOBSTER ========== */
+  /* #region */
+  .steak-lobsters__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .steak-lobsters__content {
+    margin-bottom: 2rem;
+    display: contents;
+  }
+
+  .steak-lobsters__title {
+    order: 3;
+  }
+
+  .steak-lobsters__kicker {
+    rotate: -3deg;
+    order: 2;
+    margin-left: auto;
+    margin-bottom: 2rem;
+  }
+
+  .steak-lobsters__list {
+    width: 100%;
+    order: 4;
+  }
+
+  .steak-lobsters__img {
+    margin-bottom: 2rem;
+    width: 90%;
+    object-position: 50% 100%;
+    order: 1;
+  }
+
+  .steak-lobsters__link {
+    order: 5;
+  }
+
+  .steak-lobsters__content {
+    justify-self: start;
+  }
+  /* #endregion */
 }
 
 @media (max-width: 383px) {
@@ -951,5 +1208,9 @@ img {
 @media (max-width: 359px) {
   :root {
     --fs-title: 3.25rem;
+  }
+
+  .kitchen__caption {
+    display: none;
   }
 }

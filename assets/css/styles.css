@@ -795,6 +795,43 @@ img {
 
 /* #endregion */
 
+/* ========== BOOK ========== */
+/* #region */
+.book__wrapper {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 8rem);
+}
+
+.book__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.book__title {
+  font-size: var(--fs-title);
+  margin-bottom: 3rem;
+}
+
+.book__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.book__link,
+.book__phone {
+  text-decoration: none;
+}
+
+.book__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+} /* #endregion */
+
 /* ========== 1000px ========== */
 @media (max-width: 1000px) {
   /* ========== KITCHEN ========== */
@@ -853,6 +890,22 @@ img {
   .steak-lobsters__img {
     width: 100%;
     margin-left: auto;
+  }
+
+  /* ========== BOOK ========== */
+  .book__wrapper {
+    grid-template-columns: 1fr;
+    row-gap: 3rem;
+  }
+
+  .book__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .book__title {
+    margin-bottom: 1rem;
   }
 }
 

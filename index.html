@@ -6,6 +6,15 @@
     <title>Estia Bar &amp; Kitchen</title>
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script src="assets/js/main.js" defer></script>
+    <script>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("has-intro");
+        // never leave the page hidden if the script fails to load
+        setTimeout(() => {
+          document.documentElement.classList.remove("has-intro");
+        }, 6000);
+      }
+    </script>
   </head>
   <body>
     <!--========== HEADER ==========-->
@@ -31,7 +40,7 @@
         </button>
 
         <a class="header__book link-more" href="#" aria-label="Book a table"
-          >Book</a
+          >Reserve</a
         >
 
         <div class="header__menu">
@@ -74,7 +83,7 @@
           </ul>
           <div class="header__right">
             <div class="header__button">
-              <a class="link-more" href="#">Book</a>
+              <a class="link-more" href="#">Reserve</a>
             </div>
           </div>
         </div>
@@ -83,51 +92,35 @@
     <main>
       <!--========== HERO ==========-->
       <section class="hero">
-        <div class="wrapper hero__wrapper">
-          <h1 class="hero__title">
-            <span class="hero__title-intro"
-              >Modern Greek &amp; Mediterranean dining by</span
-            >
-            <span class="hero__title-name"
-              >Lake <span class="hero__title-word">Voulismeni.</span></span
-            >
-          </h1>
-
-          <div class="hero__image">
-            <img
-              class="hero__image-img"
-              src="assets/images/hero-bar-1600.jpg"
-              width="1600"
-              height="876"
-              alt="The bar at Estia Bar &amp; Kitchen"
-              fetchpriority="high"
-            />
-          </div>
-
-          <div class="hero__side">
-            <div class="hero__element" aria-hidden="true">
-              <div class="hero__circle"></div>
-              <img
-                class="hero__element-img"
-                src="assets/elements/el-face.webp"
-                alt=""
-              />
-            </div>
-
-            <p class="hero__text">
-              Oysters, premium seafood, prime cuts, Cretan wines and signature
-              cocktails in the heart of Agios Nikolaos.
-            </p>
-
-            <div class="hero__actions">
-              <a class="link-more" href="#">View menu</a>
-              <a class="link-more" href="#">Get Directions</a>
-            </div>
+        <h1 class="hero__title">
+          <span class="hero__name">Estia Bar &amp; Kitchen, by Lake Voulismeni</span>
+          <svg class="hero__word hero__word--estia" viewBox="158 176 690 284" aria-hidden="true"><path d="M 193.6 331.6 C 201.9 318.1 211.4 303.4 220.1 290.3 L 329.6 290.3 L 329.6 278.5 L 228.0 278.5 C 239.0 262.1 247.2 250.3 247.2 250.3 L 348.1 242.3 L 357.5 215.6 L 251.2 227.3 C 237.4 237.7 220.3 258.0 204.6 278.5 L 172.8 278.5 L 172.8 290.3 L 195.8 290.3 C 176.1 317.1 160.7 341.4 160.7 341.4 C 162.0 351.4 189.8 393.5 189.8 393.5 C 233.7 372.2 344.4 350.9 344.4 350.9 L 337.5 305.7 C 227.9 325.3 193.6 331.6 193.6 331.6"/><path d="M 593.0 200.3 C 561.6 205.0 507.0 216.5 450.1 228.8 L 450.0 279.3 C 450.0 279.3 477.7 273.1 512.3 266.0 L 506.9 382.7 L 522.1 383.4 L 527.6 262.9 C 548.0 258.8 569.5 254.6 588.5 251.3 C 590 234.0 593.0 200.3 593.0 200.3"/><path d="M 771.8 319.5 C 742.3 328.4 669.2 350.3 648 354.2 C 648 354.2 662.6 331.6 744.8 267.6 Z M 720.1 220.2 L 738.3 255.2 C 719.8 268.2 668.7 306.3 623.4 358.9 L 628.2 246.3 L 588.5 251.3 L 579.6 349.0 L 623.4 358.9 C 623.4 358.9 638.6 381.1 659.5 392.4 C 659.5 392.4 742.2 378.4 794.9 363.9 L 804.0 381.5 L 845.7 367.5 C 801.9 318.8 767.0 266.2 743.2 208.9 Z M 720.1 220.2"/><path d="M 450.1 228.8 L 425.0 178.3 C 425.0 178.3 322.0 202.9 381.2 290.3 C 440.4 377.7 344.4 350.9 344.4 350.9 L 350.4 394.1 C 350.4 394.1 444.6 457.5 450.0 400.0 C 455.4 342.5 316.5 259.8 450.1 228.8"/><path d="M 654.5 239.8 C 668.5 239.8 679.9 228.4 679.9 214.4 C 679.9 200.3 668.5 188.9 654.5 188.9 C 640.5 188.9 629.1 200.3 629.1 214.4 C 629.1 228.4 640.5 239.8 654.5 239.8" class="hero__dot"/></svg>
+          <svg class="hero__word hero__word--bar" viewBox="854 369 172 69" aria-hidden="true"><path d="M 859.8 386.5 L 867.4 386.5 C 870.5 386.5 872.7 387.0 874.1 387.9 C 875.5 388.8 876.2 390.3 876.2 392.2 C 876.2 393.6 876.0 394.7 875.4 395.5 C 874.9 396.3 874.0 396.9 872.8 397.3 C 871.5 397.7 869.9 397.9 867.8 397.9 L 859.8 397.9 Z M 859.8 373.3 L 867.5 373.3 C 870.3 373.3 872.3 373.7 873.5 374.6 C 874.8 375.4 875.4 376.8 875.4 378.8 C 875.4 380.7 874.8 382.0 873.6 382.9 C 872.3 383.8 870.3 384.3 867.4 384.3 L 859.8 384.3 Z M 868.5 401.1 C 871.3 401.1 873.6 400.8 875.3 400.3 C 877.1 399.7 878.3 398.9 879.2 397.7 C 880.0 396.5 880.5 394.9 880.5 392.8 C 880.5 390.5 879.7 388.7 878.2 387.6 C 876.7 386.5 874.3 385.8 871.0 385.6 L 871.0 385.1 C 874.0 384.9 876.3 384.2 877.6 383.0 C 879.0 381.9 879.7 380.2 879.7 378.0 C 879.7 375.2 878.8 373.2 876.8 372.1 C 874.9 371.0 871.9 370.4 867.8 370.4 L 855.5 370.4 C 855.6 375.7 855.7 380.8 855.7 385.8 C 855.7 390.2 855.6 395.2 855.5 401.1 Z M 868.5 401.1"/><path d="M 895.7 372.3 L 896.1 372.3 C 897 375.8 898.9 381.8 901.8 390.3 L 890.0 390.3 C 891.6 385.4 893.5 379.4 895.7 372.3 M 902.7 392.7 L 905.6 401.1 L 910.1 401.1 C 909.1 398.3 908.5 396.6 908.2 396.0 C 907.8 394.6 906.4 390.9 904.3 384.9 C 902.2 378.8 900.5 374.0 899.3 370.4 L 892.5 370.4 C 891.0 374.9 888.4 382.6 884.5 393.5 L 881.8 401.1 L 886.3 401.1 C 887.5 397.5 888.5 394.7 889.2 392.7 C 890.5 392.7 892.7 392.7 895.9 392.7 Z M 902.7 392.7"/><path d="M 918.1 373.5 L 925.3 373.5 C 927.2 373.5 928.8 373.7 929.9 374.0 C 931.1 374.4 932.0 375.0 932.6 375.9 C 933.1 376.8 933.4 378.0 933.4 379.6 C 933.4 381.8 932.8 383.4 931.5 384.4 C 930.2 385.4 928.1 385.9 925.2 385.9 L 918.1 385.9 Z M 913.8 401.1 L 918.1 401.1 L 918.2 388.6 L 925.5 388.6 C 927.5 388.6 929.1 389.0 930.1 389.8 C 931.1 390.7 932.0 392.1 932.7 394.1 C 933.0 395.3 933.4 396.8 934.0 398.6 L 934.7 401.1 L 939.2 401.1 C 938.6 399.3 937.9 396.9 937.0 394.1 C 936.4 391.8 935.4 390.2 934.2 389.2 C 933.1 388.2 931.3 387.6 929.1 387.5 L 929.1 387.0 C 931.9 386.9 934.0 386.2 935.5 384.9 C 937.0 383.5 937.8 381.4 937.8 378.7 C 937.8 376.6 937.3 374.9 936.5 373.7 C 935.6 372.5 934.3 371.7 932.6 371.2 C 930.8 370.7 928.6 370.4 925.9 370.4 L 913.8 370.4 L 913.9 372.0 C 914.0 378.8 914.1 383.4 914.1 385.8 C 914.1 387.5 914.0 391.8 913.9 398.6 Z M 913.8 401.1"/><path d="M 867.5 421.1 C 867.1 420.8 866.8 420.6 866.4 420.5 C 866.0 420.4 865.4 420.3 864.5 420.2 L 864.5 419.7 C 865.4 419.6 866.0 419.5 866.4 419.4 C 866.8 419.3 867.1 419.1 867.5 418.8 C 867.9 418.5 868.4 418.0 869.1 417.2 L 879.8 405.5 L 875.0 405.5 L 862.8 419.1 L 859.7 419.1 L 859.9 405.5 L 855.5 405.5 C 855.6 410.6 855.6 415.7 855.6 420.8 C 855.6 425.9 855.6 431.0 855.5 436.1 L 859.9 436.1 L 859.7 420.9 L 862.8 420.9 L 876.1 436.1 L 881.0 436.1 L 869.0 422.8 C 868.3 422.0 867.8 421.4 867.5 421.1"/><path d="M 883.7 405.5 C 883.8 410.6 883.9 415.7 883.9 420.8 C 883.9 425.9 883.8 431.0 883.7 436.1 L 888.1 436.1 C 888.0 432.7 888 427.6 888 420.8 C 888 414.0 888.0 408.9 888.1 405.5 Z M 883.7 405.5"/><path d="M 913.8 408.8 L 913.8 405.5 L 890.1 405.5 L 890.1 408.8 C 894.4 408.8 897.6 408.7 899.8 408.7 C 899.8 413.8 899.9 417.9 899.9 421.0 C 899.9 426.0 899.8 431.1 899.7 436.1 L 904.1 436.1 C 904.0 431.2 904.0 426.3 904.0 421.3 C 904.0 416.5 904.0 412.3 904.1 408.7 C 906.3 408.7 909.6 408.8 913.8 408.8"/><path d="M 926.0 408.3 C 931.2 408.3 934.3 411.1 935.4 416.8 L 939.6 416.3 C 938.3 408.8 934.0 405.1 926.5 405.1 C 922.0 405.1 918.6 406.4 916.2 409.1 C 913.8 411.8 912.7 415.7 912.7 420.8 C 912.7 426.0 913.8 429.9 916.2 432.6 C 918.5 435.3 922.0 436.6 926.5 436.6 C 930.2 436.6 933.0 435.8 935.2 434.0 C 937.3 432.3 938.7 429.8 939.3 426.5 L 935.1 426.5 C 934.5 428.9 933.6 430.8 932.3 432.1 C 930.9 433.0 929.1 433.4 927.0 433.4 C 923.7 433.4 921.2 432.4 919.5 430.3 C 917.8 428.2 916.9 425.1 916.9 421.1 C 916.9 416.3 918.0 412.6 920.1 410.0 C 921.7 408.9 923.7 408.3 926.0 408.3"/><path d="M 963.6 405.5 C 963.7 409.0 963.8 413.3 963.8 418.5 L 947.6 418.5 C 947.6 414.8 947.6 410.5 947.7 405.5 L 943.3 405.5 C 943.4 411.2 943.5 416.3 943.5 420.8 C 943.5 425.3 943.4 430.4 943.3 436.1 L 947.7 436.1 C 947.6 431.1 947.6 426.1 947.6 421.1 L 963.8 421.1 C 963.8 427.6 963.7 432.6 963.6 436.1 L 968.0 436.1 C 967.9 433.7 967.9 428.6 967.9 420.8 C 967.9 412.9 967.9 407.8 968.0 405.5 Z M 963.6 405.5"/><path d="M 977.7 421.9 L 994.2 422.1 L 994.2 419.3 L 977.7 419.5 L 977.7 408.7 L 995.2 408.7 L 995.2 405.5 L 973.4 405.5 C 973.5 407.7 973.5 410.2 973.6 413.0 C 973.6 415.8 973.6 418.4 973.6 420.9 C 973.6 423.3 973.6 425.9 973.6 428.7 C 973.5 431.4 973.5 433.9 973.4 436.1 L 995.5 436.1 L 995.5 432.9 L 977.7 432.9 Z M 977.7 421.9"/><path d="M 1024.5 405.5 L 1020.4 405.5 C 1020.5 410.0 1020.6 416.6 1020.6 425.3 C 1020.6 426.5 1020.7 428.4 1021.0 430.8 L 1021.1 431.7 L 1020.7 431.7 C 1020.4 431.1 1019.5 429.5 1018.0 426.8 L 1005.1 405.5 L 999.2 405.5 L 999.3 408.4 C 999.3 411.5 999.4 413.8 999.4 415.4 C 999.4 423.6 999.3 430.4 999.3 436.1 L 1003.3 436.1 C 1003.2 429.2 1003.2 422.3 1003.2 415.6 C 1003.2 414.9 1003.1 414.0 1003.0 412.8 C 1002.9 411.6 1002.8 410.6 1002.7 409.7 L 1003.1 409.7 C 1003.8 411.2 1004.9 413.4 1006.6 416.2 L 1018.8 436.1 L 1024.5 436.1 C 1024.4 428.8 1024.4 423.5 1024.4 420.1 C 1024.4 414.9 1024.4 410.0 1024.5 405.5"/><path d="M 955.3 377.2 C 955.3 374.6 957.4 373.1 961 373.1 C 964.4 373.1 966.4 374.6 966.4 377.2 C 966.4 379.8 964.0 381.0 961.0 382.2 C 957.6 382.2 955.3 380.2 955.3 377.2 M 977.5 402.1 L 980.0 399.4 L 973.4 394.2 C 975.4 391.2 977.5 387.6 978.4 383.3 L 974.8 382.5 C 972.7 392.9 967.2 399.0 959.8 399.0 C 955.2 399.0 952.4 396.8 952.4 393.3 C 952.4 388.5 956.7 386.9 961.1 385.2 C 965.6 383.5 970.1 381.7 970.1 377.0 C 970.1 372.6 966.7 370.0 961 370.0 C 955.1 370.0 951.7 372.5 951.7 376.6 C 951.7 379.0 953.7 381.8 956.3 383.0 L 959.5 382.5 L 959.6 382.7 C 959.6 382.7 959.4 382.8 959.3 382.8 C 954.4 384.5 948.8 386.5 948.8 393.3 C 948.8 398.8 952.8 402.1 959.6 402.1 C 964.2 402.1 968.3 400.2 971.5 396.7 L 975.5 400.3 Z M 977.5 402.1"/></svg>
+        </h1>
+        <img
+          class="hero__photo"
+          src="assets/images/hero-bar-2400.webp"
+          width="2400"
+          height="1315"
+          alt="The bar at Estia Bar &amp; Kitchen"
+          fetchpriority="high"
+        />
+        <div class="hero__side">
+          <p class="hero__text">
+            Modern Greek &amp; Mediterranean dining by Lake Voulismeni.
+          </p>
+          <div class="hero__actions">
+            <a class="link-more" href="#">View menu</a>
+            <a class="link-more" href="#">Get Directions</a>
           </div>
         </div>
       </section>
       <!--========== RESTAURANT ==========-->
-      <section id="restaurant" class="restaurant">
+      <section
+        id="restaurant"
+        class="restaurant"
+        aria-labelledby="restaurant-title"
+      >
         <div class="wrapper restaurant__wrapper">
           <div class="restaurant__intro">
             <h2 id="restaurant-title" class="restaurant__title">
@@ -142,7 +135,9 @@
             <a class="restaurant__link link-more" href="restaurant.html"
               >open the chapter</a
             >
+          </div>
 
+          <figure class="restaurant__hymn">
             <img
               class="restaurant__verse"
               src="assets/elements/estia-hymn.svg"
@@ -152,29 +147,50 @@
               lang="el"
               alt="Βασίλισσα που έχεις τον μέσο οίκο του αέναου πυρός"
             />
-          </div>
+            <figcaption class="restaurant__translation">
+              Queen, who keeps the central house of the everlasting fire.
+            </figcaption>
+          </figure>
 
-          <img
-            class="restaurant__image restaurant__image--side"
-            src="assets/images/KK.image-3.jpg"
-            width="6050"
-            height="4034"
-            loading="lazy"
-            alt=""
-          />
-          <img
-            class="restaurant__image restaurant__image--flow"
-            src="assets/images/KK.image-8.jpg"
-            width="6048"
-            height="4032"
-            loading="lazy"
-            alt=""
-          />
+          <div class="restaurant__dancers" aria-hidden="true">
+            <img
+              class="restaurant__dancer"
+              src="assets/elements/estia-dancer-1.webp"
+              width="265"
+              height="360"
+              loading="lazy"
+              alt=""
+            />
+            <img
+              class="restaurant__dancer"
+              src="assets/elements/estia-dancer-2.webp"
+              width="243"
+              height="360"
+              loading="lazy"
+              alt=""
+            />
+            <img
+              class="restaurant__dancer"
+              src="assets/elements/estia-dancer-3.webp"
+              width="374"
+              height="360"
+              loading="lazy"
+              alt=""
+            />
+            <img
+              class="restaurant__dancer"
+              src="assets/elements/estia-dancer-4.webp"
+              width="462"
+              height="360"
+              loading="lazy"
+              alt=""
+            />
+          </div>
         </div>
       </section>
 
       <!--========== KITCHEN ==========-->
-      <section class="kitchen">
+      <section id="kitchen" class="kitchen">
         <div class="wrapper kitchen__wrapper">
           <h2 class="kitchen__title">
             The<br />
@@ -242,7 +258,7 @@
             alt=""
           />
 
-          <div class="oysters-bubbles__content">
+          <div class="oysters-bubbles__info">
             <p class="oysters-bubbles__kicker kicker">ice. salt. fizz.</p>
             <h2 class="oysters-bubbles__title">
               Oysters<br />
@@ -271,7 +287,7 @@
       <!--========== STEAK & LOBSTERS ==========-->
       <section id="steak-lobster" class="steak-lobsters">
         <div class="wrapper steak-lobsters__wrapper">
-          <div class="steak-lobsters__content">
+          <div class="steak-lobsters__info">
             <p class="steak-lobsters__kicker kicker">fire. carve. crack.</p>
             <h2 class="steak-lobsters__title">
               Steak, <br /><span class="steak-lobsters__title-lobster"
@@ -307,63 +323,67 @@
           <h2 class="cellar-bar__title">
             Cellar <br /><span class="cellar-bar__amp">&amp;</span> Bar
           </h2>
-          <article class="cellar-bar__cellar">
-            <img
-              class="cellar-bar__img"
-              src="assets/images/cellar/white-wine-pour-lake.webp"
-              alt="White wine being poured at a table beside Lake Voulismeni"
-              width="1100"
-              height="1465"
-              loading="lazy"
-            />
-            <h3 class="cellar-bar__subtitle">Cellar</h3>
-            <p class="cellar-bar__text">
-              Champagne, Greek sparkling and sweet wines from Crete, Kefalonia
-              and Santorini.
-            </p>
-            <a class="cellar-bar__link link-more" href="cellar.html"
-              >Open the cellar</a
-            >
-          </article>
 
-          <!-- <img
+          <div class="cellar-bar__cards">
+            <article class="cellar-bar__cellar">
+              <img
+                class="cellar-bar__img"
+                src="assets/images/cellar/white-wine-pour-lake.webp"
+                alt="White wine being poured at a table beside Lake Voulismeni"
+                width="1100"
+                height="1465"
+                loading="lazy"
+              />
+              <h3 class="cellar-bar__subtitle">Cellar</h3>
+              <p class="cellar-bar__text">
+                Champagne, Greek sparkling and sweet wines from Crete, Kefalonia
+                and Santorini.
+              </p>
+              <a class="cellar-bar__link link-more" href="cellar.html"
+                >Open the cellar</a
+              >
+            </article>
+
+            <!-- <img
             class="cellar-bar__vessels"
             src="assets/elements/vessels.svg"
             alt=""
           />-->
 
-          <article class="cellar-bar__bar">
-            <img
-              class="cellar-bar__img"
-              src="assets/images/bar/cocktail-cushion-lake.webp"
-              alt="A tall iced cocktail with lime on a table of small plates by the lake"
-              width="1800"
-              height="2400"
-              loading="lazy"
-            />
-            <h3 class="cellar-bar__subtitle">Bar</h3>
-            <p class="cellar-bar__text">
-              Cocktails, Greek spirits and long drinks, a few steps from the
-              water.
-            </p>
-            <a class="cellar-bar__link link-more" href="bar.html"
-              >Open the bar</a
-            >
-          </article>
+            <article class="cellar-bar__bar">
+              <img
+                class="cellar-bar__img"
+                src="assets/images/bar/cocktail-cushion-lake.webp"
+                alt="A tall iced cocktail with lime on a table of small plates by the lake"
+                width="1800"
+                height="2400"
+                loading="lazy"
+              />
+              <h3 class="cellar-bar__subtitle">Bar</h3>
+              <p class="cellar-bar__text">
+                Cocktails, Greek spirits and long drinks, a few steps from the
+                water.
+              </p>
+              <a class="cellar-bar__link link-more" href="bar.html"
+                >Open the bar</a
+              >
+            </article>
+          </div>
         </div>
       </section>
 
       <!--========== BOOK SECTION ==========-->
       <section id="book" class="book">
         <div class="wrapper book__wrapper">
-          <div class="book__content">
+          <div class="book__info">
             <h2 class="book__title">
               Book<br />
               a table
             </h2>
+            <p class="book__text">Pick a day, bring your people.</p>
             <div class="book__links">
-              <a class="link-more book__link" href="#">Reserve Online</a>
-              <a class="link-more book__phone" href="tel:+306970240215"
+              <a class="main-button book__link" href="#">Reserve Online</a>
+              <a class="link-secondary book__phone" href="tel:+306970240215"
                 >Call 697 024 0215</a
               >
             </div>
@@ -377,7 +397,122 @@
           </div>
         </div>
       </section>
+
+      <!--========== VISIT SECTION ==========-->
+      <section id="visit" class="visit">
+        <div class="visit__wrapper wrapper">
+          <h2 class="visit__title">Visit</h2>
+          <div class="visit__info">
+            <div class="visit__address">
+              <h3 class="visit__address-title">Address</h3>
+              <div class="visit__address-content">
+                <address class="visit__address-text">
+                  Omirou 17,<br />
+                  72100 Agios Nikolaos,<br />
+                  Crete
+                </address>
+                <a
+                  class="link-more visit__address-link"
+                  href="https://maps.app.goo.gl/X2wTBFj1Px79zTMM8"
+                  >Get Directions</a
+                >
+              </div>
+            </div>
+            <div class="visit__hours">
+              <h3 class="visit__hours-title">Opening Hours</h3>
+              <p class="visit__hours-text">Temporarily closed</p>
+            </div>
+            <div class="visit__phone">
+              <h3 class="visit__phone-title">Phone</h3>
+              <a class="visit__phone-link" href="tel:+306970240215"
+                >+30 697 024 0215</a
+              >
+            </div>
+            <div class="visit__email">
+              <h3 class="visit__email-title">Email</h3>
+              <a
+                class="visit__email-link"
+                href="mailto:estia.bar.kitchen@gmail.com"
+                >estia.bar.kitchen@gmail.com</a
+              >
+            </div>
+          </div>
+
+          <div class="visit__media">
+            <img
+              class="visit__media-img"
+              src="assets/images/visit/estia-sign-palm.webp"
+              alt=""
+            />
+          </div>
+        </div>
+      </section>
     </main>
-    <footer></footer>
+
+    <footer class="footer">
+      <div class="footer__wrapper wrapper">
+        <!-- FOOTER SOCIAL -->
+        <nav class="footer__nav" aria-label="Social media">
+          <h2 class="footer__title">Stories from the lake</h2>
+          <ul class="footer__list">
+            <li class="footer__list-item">
+              <a
+                class="footer__list-link"
+                href="https://www.instagram.com/estia.bar.kitchen/?hl=en"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              >
+            </li>
+            <li class="footer__list-item">
+              <a
+                class="footer__list-link"
+                href="https://www.facebook.com/estiabarkitchen/"
+                target="_blank"
+                rel="noopener"
+                >Facebook</a
+              >
+            </li>
+            <li class="footer__list-item">
+              <a
+                class="footer__list-link"
+                href="https://www.tripadvisor.com/Restaurant_Review-g189414-d26651273-Reviews-Estia_Bar_Kitchen-Agios_Nikolaos_Lasithi_Prefecture_Crete.html"
+                target="_blank"
+                rel="noopener"
+                >Tripadvisor</a
+              >
+            </li>
+            <li class="footer__list-item footer__list-item--book">
+              <a class="footer__list-link link-more" href="#book"
+                >Book a table</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <a class="footer__logo-link" href="#top" aria-label="Back to top">
+          <img class="footer__logo" src="assets/logo-full-light.svg" alt="" />
+        </a>
+
+        <div class="footer__bottom">
+          <p class="footer__copyright">&copy; 2026 Estia Bar &amp; Kitchen</p>
+          <p class="footer__credit">
+            Website by
+            <a
+              class="footer__credit-link"
+              href="https://…"
+              target="_blank"
+              rel="noopener"
+              >Digiko</a
+            >
+          </p>
+          <p class="footer__policy">
+            <a class="footer__policy-link" href="policy.html"
+              >Policy &amp; Cookies</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

@@ -42,3 +42,127 @@ langButton.addEventListener("click", () => {
       : "Language: Greek. Switch to English",
   );
 });
+
+/* ========== Hero intro: words meet, travel to the corners, photo opens ========== */
+const root = document.documentElement;
+const hero = document.querySelector(".hero");
+
+const playIntro = async () => {
+  const estia = hero.querySelector(".hero__word--estia");
+  const bar = hero.querySelector(".hero__word--bar");
+  const photo = hero.querySelector(".hero__photo");
+  const fades = [
+    hero.querySelector(".hero__side"),
+    document.querySelector(".header"),
+  ];
+
+  await photo.decode().catch(() => {});
+
+  const box = hero.getBoundingClientRect();
+  const gap = box.width * 0.04;
+  const small = box.width > 768 ? 0.42 : 0.55;
+  const a = estia.getBoundingClientRect();
+  const b = bar.getBoundingClientRect();
+  const rowWidth = a.width * small + gap + b.width * small;
+  const rowStart = box.left + (box.width - rowWidth) / 2;
+  const middle = box.top + box.height / 2;
+
+  // transform that brings a word from its corner to the centred row
+  const toCentre = (rect, x) =>
+    `translate(${x - rect.left - (rect.width * (1 - small)) / 2}px, ` +
+    `${middle - rect.top - rect.height / 2}px) scale(${small})`;
+
+  const words = [
+    [estia, toCentre(a, rowStart), 50],
+    [bar, toCentre(b, rowStart + a.width * small + gap), 200],
+  ];
+
+  words.forEach(([word, from, delay]) => {
+    word.animate(
+      [
+        { opacity: 0, transform: `${from} translateY(40px)` },
+        { opacity: 1, transform: from },
+      ],
+      { duration: 500, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
+    );
+    word.animate([{ opacity: 1, transform: from }, { opacity: 1, transform: "none" }], {
+      duration: 900,
+      delay: 850,
+      easing: "cubic-bezier(0.87, 0, 0.13, 1)",
+      fill: "forwards",
+    });
+  });
+
+  photo.animate(
+    [
+      { opacity: 0, scale: 1.15 },
+      { opacity: 1, scale: 1 },
+    ],
+    { duration: 1300, delay: 1100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
+  );
+
+  fades.forEach((element) => {
+    element.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 500,
+      delay: 1600,
+      fill: "both",
+    });
+  });
+};
+
+/* the header is see through only while the photo is behind it */
+const header = document.querySelector(".header");
+
+new IntersectionObserver(
+  ([entry]) => header.classList.toggle("is-over", entry.isIntersecting),
+  { rootMargin: "-80px 0px 0px 0px" },
+).observe(hero);
+
+if (root.classList.contains("has-intro")) {
+  playIntro();
+}
+
+/* ========== Motion: titles, photos, handwriting and dancers ========== */
+const reveals = {
+  title:
+    ".restaurant__title, .kitchen__title, .oysters-bubbles__title, .steak-lobsters__title, .cellar-bar__title, .book__title, .visit__title",
+  photo:
+    ".kitchen__image, .oysters-bubbles__img, .steak-lobsters__img, .cellar-bar__img, .book__img, .visit__media-img",
+  write: ".restaurant__verse, .estia-verse-crete, .kicker, .footer__title",
+  pop: ".restaurant__dancer",
+};
+
+if (
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  "IntersectionObserver" in window
+) {
+  // which element to reveal when the watched one comes into view
+  const targets = new Map();
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach(({ target }, index) => {
+          // things that arrive together follow one another
+          const element = targets.get(target);
+          element.style.setProperty("--reveal-delay", `${index * 0.12}s`);
+          element.classList.add("is-in");
+          revealObserver.unobserve(target);
+        });
+    },
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+
+  Object.entries(reveals).forEach(([type, selector]) => {
+    document.querySelectorAll(selector).forEach((element) => {
+      element.dataset.reveal = type;
+      // a clipped photo inside a sideways scroller is never "seen", so watch its parent
+      const watched = type === "photo" ? element.parentElement : element;
+      targets.set(watched, element);
+      revealObserver.observe(watched);
+    });
+  });
+
+  document.documentElement.classList.add("has-motion");
+}

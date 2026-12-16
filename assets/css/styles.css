@@ -67,6 +67,7 @@
   --lh-xxlarge: 3;
   --nav-h: 4.5rem;
   --btn-min-w: 9.5rem;
+  --radius-arch: 999px 999px 0.75rem 0.75rem;
   --padding-inline: clamp(1rem, 10vw, 4rem);
   --width-section: 2200px;
   --width-content: 1800px;
@@ -537,14 +538,14 @@ img {
   color: var(--color-ink-soft);
 }
 
-.restaurant__hymn {
-  justify-self: center;
-  text-align: center;
-}
-
-.restaurant__verse {
-  width: clamp(15rem, 30vw, 22rem);
-  height: auto;
+.restaurant-img {
+  width: 75%;
+  justify-self: end;
+  height: 100%;
+  border-radius: var(--radius-arch);
+  aspect-ratio: 4 / 5;
+  object-position: 12% 50%;
+  display: none;
 }
 
 .restaurant__translation {
@@ -564,7 +565,7 @@ img {
 
 .restaurant__dancer {
   width: auto;
-  height: clamp(4.5rem, 12vw, 11rem);
+  height: clamp(3rem, 8vw, 6rem);
 }
 
 @supports (animation-timeline: view()) {
@@ -595,11 +596,15 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: auto auto;
-  row-gap: 8rem;
+  row-gap: 4rem;
 }
 
 .estia-verse-crete {
   width: 60%;
+}
+
+.kitchen__title {
+  grid-column: 1 / -1;
 }
 
 .kitchen__list {
@@ -722,6 +727,14 @@ img {
   color: var(--color-blue);
 }
 
+.oysters-bubbles__text {
+  max-width: 30ch;
+  margin-bottom: 1.5rem;
+  line-height: var(--lh-large);
+  color: var(--color-ink-soft);
+  font-size: var(--fs-paragraph);
+}
+
 .oysters-bubbles__list {
   list-style: none;
   margin-bottom: 2rem;
@@ -741,10 +754,6 @@ img {
 
 /* ========== STEAK & LOBSTER ========== */
 /* #region */
-.steak-lobsters {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
-}
 
 .steak-lobsters__wrapper {
   display: grid;
@@ -758,6 +767,7 @@ img {
   height: auto;
   aspect-ratio: 3 / 4;
   justify-self: start;
+  border-top-left-radius: var(--);
 }
 
 .steak-lobsters__info {
@@ -773,7 +783,7 @@ img {
 }
 
 .steak-lobsters__kicker {
-  color: var(--color-sand);
+  color: var(--color-red);
   rotate: -4deg;
   margin-bottom: 4rem;
 }
@@ -791,8 +801,8 @@ img {
 .steak-lobsters__item {
   display: block;
   font-size: clamp(0.9375rem, 0.875rem + 0.08vw, 1rem);
-  border-bottom: 1px solid var(--color-paper);
-  color: var(--color-paper);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-soft);
   font-weight: 400;
   letter-spacing: var(--ls-small);
   line-height: var(--lh-large);
@@ -801,8 +811,7 @@ img {
 
 .steak-lobsters__link {
   width: fit-content;
-  color: var(--color-paper);
-  border-bottom: 1px solid var(--color-paper);
+  color: var(--color-ink);
 }
 
 .steak-lobsters__link:hover {
@@ -829,11 +838,12 @@ img {
 }
 
 .cellar-bar__title {
-  font-size: var(--fs-title);
-  grid-column: 1 / -1;
-  margin-bottom: 4rem;
-  width: 100%;
-  padding-left: calc((100% - 2rem) / 20);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .cellar-bar__amp {
@@ -1057,8 +1067,7 @@ img {
 /* ========== FOOTER ========== */
 /* #region */
 .footer {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  background-color: var(--color-sand);
 }
 
 .footer__wrapper {
@@ -1085,7 +1094,7 @@ img {
   font-size: var(--fs-paragraph);
   letter-spacing: var(--ls-large);
   text-transform: uppercase;
-  color: var(--color-paper);
+  color: var(--color-blue);
 }
 
 .footer__list {
@@ -1101,7 +1110,7 @@ img {
   align-items: baseline;
   gap: 0.5rem;
   text-decoration: none;
-  color: inherit;
+  color: var(--color-ink) !important;
   font-family: var(--font-regand-light);
   font-size: 1.5rem;
   line-height: 1.2;
@@ -1146,7 +1155,7 @@ img {
 
 .footer__credit-link,
 .footer__policy-link {
-  color: inherit;
+  color: var(--color-ink-soft);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -1546,6 +1555,12 @@ img {
     row-gap: 3rem;
   }
 
+  .restaurant-img {
+    justify-self: center;
+    width: 100%;
+    aspect-ratio: 1/1;
+  }
+
   .restaurant__dancers {
     grid-column: 1;
   }
@@ -1567,23 +1582,27 @@ img {
 
   .oysters-bubbles__kicker {
     rotate: -3deg;
-    order: 3;
+    order: 2;
     margin-left: auto;
     margin-bottom: 2rem;
   }
 
   .oysters-bubbles__title {
-    order: 1;
+    order: 2;
+  }
+
+  .oysters-bubbles__text {
+    order: 3;
   }
 
   .oysters-bubbles__list {
-    order: 2;
+    order: 4;
     width: 100%;
   }
 
   .oysters-bubbles__img {
     margin-bottom: 2rem;
-    order: 4;
+    order: 5;
     width: 100%;
     margin-left: auto;
     object-position: 50% 100%;
@@ -1694,6 +1713,10 @@ img {
     left: 10%;
   }
 
+  .book__text {
+    margin-bottom: 1rem;
+  }
+
   .book__links {
     gap: 1rem;
   }
@@ -1703,7 +1726,6 @@ img {
   }
 
   .book__phone {
-    margin-left: 1.5em;
     order: 1;
   }
 
@@ -1715,40 +1737,40 @@ img {
       #14141426 80%
     );
   } /* #endregion */
+}
 
-  /* ========== FOOTER ========== */
-  .footer__wrapper {
-    row-gap: 2.5rem;
-    padding-top: 3rem;
-  }
+/* ========== FOOTER ========== */
+.footer__wrapper {
+  row-gap: 2.5rem;
+  padding-top: 3rem;
+}
 
-  .footer__title {
-    margin-bottom: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgb(244 239 230 / 0.18);
-  }
+.footer__title {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(244 239 230 / 0.18);
+}
 
-  .footer__list {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+.footer__list {
+  flex-direction: column;
+  align-items: flex-start;
+}
 
-  .footer__list-link {
-    font-size: 2rem;
-  }
+.footer__list-link {
+  font-size: 2rem;
+}
 
-  .footer__nav,
-  .footer__logo-link {
-    justify-self: stretch;
-  }
+.footer__nav,
+.footer__logo-link {
+  justify-self: stretch;
+}
 
-  .footer__logo {
-    width: 100%;
-  }
+.footer__logo {
+  width: 100%;
+}
 
-  .footer__list-item--book {
-    margin: 1rem 0 0;
-  }
+.footer__list-item--book {
+  margin: 1rem 0 0;
 }
 
 @media (max-width: 480px) {
@@ -1762,6 +1784,16 @@ img {
   .cellar-bar__bar {
     scroll-snap-align: start;
   }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --fs-title: 3.25rem;
+  }
+
+  .kitchen__caption {
+    display: none;
+  }
 
   .book__image {
     aspect-ratio: 3 / 4;
@@ -1774,15 +1806,5 @@ img {
       #141414b3 60%,
       #14141459 100%
     );
-  }
-}
-
-@media (max-width: 359px) {
-  :root {
-    --fs-title: 3.25rem;
-  }
-
-  .kitchen__caption {
-    display: none;
   }
 }

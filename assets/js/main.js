@@ -113,12 +113,15 @@ const playIntro = async () => {
 /* the header is see through only while the photo is behind it */
 const header = document.querySelector(".header");
 
-new IntersectionObserver(
-  ([entry]) => header.classList.toggle("is-over", entry.isIntersecting),
-  { rootMargin: "-80px 0px 0px 0px" },
-).observe(hero);
+// only the home page has a hero
+if (hero) {
+  new IntersectionObserver(
+    ([entry]) => header.classList.toggle("is-over", entry.isIntersecting),
+    { rootMargin: "-80px 0px 0px 0px" },
+  ).observe(hero);
+}
 
-if (root.classList.contains("has-intro")) {
+if (hero && root.classList.contains("has-intro")) {
   playIntro();
 }
 

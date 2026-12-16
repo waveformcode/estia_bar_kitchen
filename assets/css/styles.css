@@ -115,37 +115,70 @@ img {
 
 /* ========== BUTTONS ========== */
 /* #region */
-.main-button {
+.button-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--color-sand);
   color: var(--color-ink);
-  padding: 0.9em 1.5em;
-  border-radius: 10px;
+  padding: 0.5em 0.5em 0.5em 1.5em;
+  border-radius: 40px;
   cursor: pointer;
   transition: background-color 0.2s ease-in-out;
   font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: var(--ls-small);
-  text-align: center;
   min-width: var(--btn-min-w);
   text-transform: uppercase;
+  letter-spacing: var(--ls-large);
+  text-box: trim-both cap alphabetic;
 }
 
-.main-button:is(:hover, :focus-visible) {
+.button-main::after {
+  content: "→";
+  display: inline-flex;
+  margin-left: 1rem;
+  color: white;
+  background-color: #141414;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-main:is(:hover, :focus-visible)::after {
+  background-color: white;
+  color: #141414;
+}
+
+.button-main:is(:hover, :focus-visible) {
   background-color: var(--color-ink);
   color: var(--color-paper);
 }
 
-.link-secondary {
-  border: 1px solid var(--color-paper);
-  border-radius: 10px;
-  padding: 0.9em 1.5em;
+.button-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-sand);
   color: var(--color-paper);
+  padding: 0.5em 1.5em;
+  border-radius: 40px;
   cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
   font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: var(--ls-small);
   min-width: var(--btn-min-w);
-  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-large);
+  text-box: trim-both cap alphabetic;
+  backdrop-filter: blur(5px);
+}
+
+.button-secondary:is(:hover, :focus-visible) {
+  background-color: var(--color-sand);
+  color: var(--color-ink);
 }
 
 .link-more {
@@ -169,6 +202,10 @@ img {
   width: 7px;
   height: 7px;
   border-radius: 50%;
+}
+
+.link-more:hover::after {
+  scale: 1.5;
 }
 
 .link-more:hover {
@@ -843,27 +880,25 @@ img {
 
 /* ========== BOOK ========== */
 /* #region */
-.book {
-  background-color: var(--color-blue);
-  color: var(--color-paper);
-}
-
 .book__wrapper {
   display: grid;
-  grid-template-columns: auto 1fr;
   padding-inline: 10%;
   align-items: center;
-  column-gap: clamp(3rem, 6vw, 7rem);
+  position: relative;
 }
 
 .book__info {
+  position: absolute;
   display: flex;
   flex-direction: column;
-  flex-wrap: wrap;
-  align-items: stretch;
-  justify-self: center;
-  width: fit-content;
-  margin-top: auto;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  justify-content: flex-end;
+  bottom: 15%;
+  left: 15%;
+  right: 10%;
+  color: white;
 }
 
 .book__title {
@@ -873,7 +908,6 @@ img {
 }
 
 .book__text {
-  justify-content: flex-start;
   font-size: 1.5rem;
   margin-bottom: 2rem;
   font-family: var(--font-regand-light);
@@ -882,8 +916,7 @@ img {
 .book__links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 1rem;
+  gap: 2rem;
 }
 
 .book__link,
@@ -891,10 +924,43 @@ img {
   text-decoration: none;
 }
 
+.book__phone {
+  color: white;
+}
+
+.book__phone::before {
+  background-color: currentColor;
+}
+
+.book__phone::after {
+  background-color: currentColor;
+}
+
+.book__phone:is(:hover, :focus-visible) {
+  color: currentColor;
+}
+
+.book__image {
+  position: relative;
+}
+
 .book__img {
   width: 100%;
-  height: auto;
   aspect-ratio: 16 / 9;
+  border-radius: 50px;
+}
+
+.book__image::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(
+    to top right,
+    #141414d9 0%,
+    #14141499 35%,
+    #14141400 75%
+  );
+  inset: 0;
+  border-radius: 50px;
 } /* #endregion */
 
 /* ========== VISIT ========== */
@@ -1209,27 +1275,6 @@ img {
   .steak-lobsters__img {
     width: 100%;
     margin-left: auto;
-  }
-
-  /* ========== BOOK ========== */
-  .book__wrapper {
-    grid-template-columns: 1fr;
-    padding-inline: var(--padding-inline);
-    row-gap: 3rem;
-  }
-
-  .book__info {
-    display: flex;
-    flex-direction: column;
-    justify-self: flex-start;
-  }
-
-  .book__title {
-    margin-bottom: 1rem;
-  }
-
-  .book__links {
-    justify-content: flex-start;
   }
 
   /* ========== VISIT ========== */
@@ -1628,6 +1673,49 @@ img {
 
   /* #endregion */
 
+  /* ========== BOOK ========== */
+  /* #region */
+  .book__wrapper {
+    padding-inline: var(--padding-inline);
+  }
+
+  .book__image {
+    height: 100%;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .book__img {
+    height: 100%;
+  }
+
+  .book__info {
+    bottom: 10%;
+    left: 10%;
+  }
+
+  .book__links {
+    gap: 1rem;
+  }
+
+  .book__link {
+    order: 2;
+  }
+
+  .book__phone {
+    margin-left: 1.5em;
+    order: 1;
+  }
+
+  .book__image::after {
+    background: linear-gradient(
+      to top,
+      #141414d9 0%,
+      #14141499 35%,
+      #14141426 80%
+    );
+  } /* #endregion */
+
   /* ========== FOOTER ========== */
   .footer__wrapper {
     row-gap: 2.5rem;
@@ -1673,6 +1761,19 @@ img {
   .cellar-bar__cellar,
   .cellar-bar__bar {
     scroll-snap-align: start;
+  }
+
+  .book__image {
+    aspect-ratio: 3 / 4;
+  }
+
+  .book__image::after {
+    background: linear-gradient(
+      to top,
+      #141414e6 0%,
+      #141414b3 60%,
+      #14141459 100%
+    );
   }
 }
 

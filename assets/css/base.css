@@ -1,0 +1,234 @@
+*,
+::after,
+::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ========== FONTS ========== */
+/* #region */
+@font-face {
+  font-family: "Regarn";
+  src: url("../fonts/Regarn-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Regarn";
+  src: url("../fonts/Regarn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hibana";
+  src: url("../fonts/Hibana-SubMedium.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EstiaBK";
+  src: url("../fonts/EstiaBK.woff2") format("woff2");
+  font-display: swap;
+} /* #endregion */
+
+:root {
+  /* COLORS */
+  --color-blue: #006ba3;
+  --color-paper: #f4efe6;
+  --color-sand: #e9e1d2;
+  --color-soft: #4a4740;
+  --color-ink: #141414;
+  --color-red: #a7384e;
+  --color-ink-soft: rgba(20, 20, 20, 0.72);
+  --color-rule: rgba(20, 20, 20, 0.16);
+
+  /* fonts */
+  --color-line: rgba(20, 20, 20, 0.14);
+  --font-hibana: "Hibana", "Helvetica Neue", Arial, sans-serif;
+  --font-regand-regural: "Regarn", Georgia, serif;
+  --font-regand-light: "Regarn", "Cormorant Garamond", Georgia, serif;
+  --font-bk: "EstiaBK", "Hibana", sans-serif;
+
+  /* font size */
+  --fs-title: clamp(3rem, 1.571rem + 7.14vw, 8rem);
+  --fs-paragraph: clamp(1rem, 0.849rem + 0.26vw, 1.2rem);
+  --fs-small: clamp(0.84rem, 0.8rem + 0.18vw, 0.94rem);
+  --fs-caption: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
+  --fs-restaurant-links: clamp(2rem, 1.43rem + 2.33vw, 3.3rem);
+  --fs-menu: clamp(1.5rem, 0.5rem + 6vw, 2.5rem);
+  --fs-menu-lang: clamp(1rem, 0.85rem + 0.8vw, 1.2rem);
+
+  /* letter spacing */
+  --ls-small: 0.03em;
+  --ls-medium: 0.05em;
+  --ls-large: 0.1em;
+  --ls-xsmall: 0.02em;
+  --ls-tight: -0.01em;
+
+    /* line height */
+  --lh-tight: 1.1;
+  --lh-medium: 1.3;
+  --lh-large: 1.5;
+  --lh-xlarge: 2;
+  --lh-xxlarge: 3;
+  --nav-h: 4.5rem;
+  
+  --btn-min-w: 9.5rem;
+  --radius-arch: 999px 999px 0.75rem 0.75rem;
+  --padding-inline: clamp(1rem, 10vw, 4rem);
+  --width-section: 2200px;
+  --width-content: 1800px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background-color: var(--color-paper);
+  font-family: var(--font-hibana);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section {
+  padding: 4rem 0;
+}
+
+.wrapper {
+  max-width: var(--width-section);
+  margin-inline: auto;
+  padding: var(--padding-inline);
+}
+
+h1,
+h2 {
+  font-family: var(--font-regand-light);
+  font-weight: 400;
+  font-size: var(--fs-title);
+}
+
+a {
+  color: var(--color-ink);
+  font-size: var(--fs-small);
+}
+
+img {
+  display: block;
+  object-fit: cover;
+  border-radius: var(--radius-arch);
+}
+
+.kicker {
+  font-family: var(--font-bk);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* ========== BUTTONS ========== */
+/* #region */
+.button-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+  padding: 0.5em 0.5em 0.5em 1.5em;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  min-width: var(--btn-min-w);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-large);
+  text-box: trim-both cap alphabetic;
+}
+
+.button-main::after {
+  content: "→";
+  display: inline-flex;
+  margin-left: 1rem;
+  color: white;
+  background-color: #141414;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-main:is(:hover, :focus-visible)::after {
+  background-color: white;
+  color: #141414;
+}
+
+.button-main:is(:hover, :focus-visible) {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.button-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-sand);
+  color: var(--color-paper);
+  padding: 0.5em 1.5em;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  min-width: var(--btn-min-w);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-large);
+  text-box: trim-both cap alphabetic;
+  backdrop-filter: blur(5px);
+}
+
+.button-secondary:is(:hover, :focus-visible) {
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+}
+
+.link-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.9rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-large);
+  font-size: var(--fs-small);
+  color: var(--color-ink);
+  transform: color 0.3s ease-in-out;
+}
+
+.link-more::after {
+  content: "";
+  display: flex;
+  background-color: #006ba3;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.link-more:hover::after {
+  scale: 1.5;
+}
+
+.link-more:hover {
+  color: var(--color-blue);
+}
+
+.link-more::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: calc(0.6rem + 7px + var(--ls-large));
+  bottom: 0.7rem;
+  height: 1px;
+  background-color: var(--color-ink);
+}
+/* #endregion */

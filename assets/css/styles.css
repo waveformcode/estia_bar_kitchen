@@ -106,6 +106,7 @@ a {
 img {
   display: block;
   object-fit: cover;
+  border-radius: var(--radius-arch);
 }
 
 .kicker {
@@ -396,6 +397,7 @@ img {
   object-fit: cover;
   object-position: 25% 100%;
   filter: sepia(0.15) brightness(0.85);
+  border-radius: 0;
 }
 
 .hero::after {
@@ -518,17 +520,17 @@ img {
 }
 /* #endregion */
 
-/* ========== RESTAUTANT ========== */
+/* ========== RESTAUTANT TEASER ========== */
 /* #region */
 
-.restaurant__wrapper {
+.restaurant-teaser__wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
   row-gap: 6rem;
   column-gap: 2rem;
 }
 
-.restaurant__text {
+.restaurant-teaser__text {
   max-width: 30ch;
   font-size: var(--fs-paragraph);
   line-height: var(--lh-large);
@@ -538,7 +540,7 @@ img {
   color: var(--color-ink-soft);
 }
 
-.restaurant-img {
+.restaurant-teaser__img {
   width: 75%;
   justify-self: end;
   height: 100%;
@@ -548,7 +550,7 @@ img {
   display: none;
 }
 
-.restaurant__translation {
+.restaurant-teaser__translation {
   max-width: 30ch;
   margin: 1.5rem auto 0;
   font-size: var(--fs-small);
@@ -556,21 +558,21 @@ img {
   color: var(--color-soft);
 }
 
-.restaurant__dancers {
+.restaurant-teaser__dancers {
   grid-column: 1 / -1;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
 }
 
-.restaurant__dancer {
+.restaurant-teaser__dancer {
   width: auto;
   height: clamp(3rem, 8vw, 6rem);
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .restaurant__dancer {
+    .restaurant-teaser__dancer {
       animation: restaurant-dance linear both;
       animation-timeline: view();
     }
@@ -1550,18 +1552,18 @@ img {
 
   /* ========== RESTAURANT ========== */
   /* #region */
-  .restaurant__wrapper {
+  .restaurant-teaser__wrapper {
     grid-template-columns: 1fr;
     row-gap: 3rem;
   }
 
-  .restaurant-img {
+  .restaurant-teaser__img {
     justify-self: center;
     width: 100%;
     aspect-ratio: 1/1;
   }
 
-  .restaurant__dancers {
+  .restaurant-teaser__dancers {
     grid-column: 1;
   }
   /* #endregion */

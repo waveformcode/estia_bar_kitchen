@@ -128,9 +128,9 @@ if (hero && root.classList.contains("has-intro")) {
 /* ========== Motion: titles, photos, handwriting and dancers ========== */
 const reveals = {
   title:
-    ".restaurant-teaser__title, .kitchen__title, .oysters-bubbles__title, .steak-lobsters__title, .cellar-bar__title, .book__title, .visit__title",
+    ".restaurant-hero__title, .restaurant-story__title, .restaurant-teaser__title, .kitchen__title, .oysters-bubbles__title, .steak-lobsters__title, .cellar-bar__title, .book__title, .visit__title",
   photo:
-    ".kitchen__image, .oysters-bubbles__img, .steak-lobsters__img, .cellar-bar__img, .book__img, .visit__media-img",
+    ".restaurant-hero__img, .kitchen__image, .oysters-bubbles__img, .steak-lobsters__img, .cellar-bar__img, .book__img, .visit__media-img",
   write: ".restaurant-teaser__verse, .estia-verse-crete, .kicker, .footer__title",
   pop: ".restaurant-teaser__dancer",
 };

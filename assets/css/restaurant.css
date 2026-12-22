@@ -32,7 +32,7 @@
 
 @media (max-width: 768px) {
   .restaurant-hero {
-    padding-top: calc(var(--nav-h) + 1rem);
+    padding-top: 1rem;
   }
   .restaurant-hero__title {
     flex-direction: column;

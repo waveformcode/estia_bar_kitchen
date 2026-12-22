@@ -169,3 +169,43 @@ if (
 
   document.documentElement.classList.add("has-motion");
 }
+
+/* ========== Menu page: mark the category you are reading ========== */
+const menuNav = document.querySelector(".menu-nav");
+
+if (menuNav) {
+  const navLinks = menuNav.querySelectorAll(".menu-nav__link");
+
+  const setCurrent = (id) => {
+    navLinks.forEach((link) => {
+      if (link.getAttribute("href") !== `#${id}`) {
+        link.removeAttribute("aria-current");
+        return;
+      }
+
+      link.setAttribute("aria-current", "true");
+
+      // on small screens slide the nav so the current link is in the middle
+      const linkBox = link.getBoundingClientRect();
+      const navBox = menuNav.getBoundingClientRect();
+      menuNav.scrollBy({
+        left: linkBox.left + linkBox.width / 2 - (navBox.left + navBox.width / 2),
+        behavior: "smooth",
+      });
+    });
+  };
+
+  // a category is "current" while it crosses a thin line near the middle of the screen
+  const categoryObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setCurrent(entry.target.id);
+      });
+    },
+    { rootMargin: "-40% 0px -59% 0px" },
+  );
+
+  document
+    .querySelectorAll(".menu-group")
+    .forEach((group) => categoryObserver.observe(group));
+}

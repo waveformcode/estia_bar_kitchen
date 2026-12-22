@@ -763,3 +763,10 @@
 }
 
 /* #endregion */
+
+/* the home hero sits under the mobile header */
+@media (max-width: 1240px) {
+  .hero {
+    margin-top: calc(var(--nav-h) * -1);
+  }
+}

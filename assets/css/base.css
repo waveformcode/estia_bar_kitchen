@@ -53,6 +53,7 @@
   /* font size */
   --fs-title: clamp(3rem, 1.571rem + 7.14vw, 8rem);
   --fs-paragraph: clamp(1rem, 0.849rem + 0.26vw, 1.2rem);
+  --fs-menu-title: clamp(3rem, 2.704rem + 1.48vw, 4rem);
   --fs-small: clamp(0.84rem, 0.8rem + 0.18vw, 0.94rem);
   --fs-caption: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
   --fs-restaurant-links: clamp(2rem, 1.43rem + 2.33vw, 3.3rem);

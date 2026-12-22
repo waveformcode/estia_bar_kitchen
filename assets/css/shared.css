@@ -380,7 +380,6 @@
 .book__img {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 50px;
 }
 
 .book__image::after {
@@ -393,7 +392,6 @@
     #14141400 75%
   );
   inset: 0;
-  border-radius: 50px;
 }
 
 @media (max-width: 768px) {

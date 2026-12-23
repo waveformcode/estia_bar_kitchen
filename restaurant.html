@@ -4,8 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Restaurant · Estia Bar &amp; Kitchen</title>
+    <meta
+      name="description"
+      content="The story of Estia Bar &amp; Kitchen, and its covered terrace by Lake Voulismeni in Agios Nikolaos, Crete."
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/Regarn-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/shared.css" />
+    <link rel="stylesheet" href="assets/css/subpages.css" />
     <link rel="stylesheet" href="assets/css/restaurant.css" />
     <script src="assets/js/main.js" defer></script>
   </head>
@@ -13,13 +25,12 @@
     <!--========== HEADER ==========-->
     <header class="header">
       <nav class="header__nav" aria-label="Main">
-        <a class="header__logo-link" href="index.html">
-          <img
+        <a class="header__logo-link" href="index.html"
+          ><img
             class="header__logo-img"
             src="assets/logo-full.svg"
             alt="Estia Bar &amp; Kitchen"
         /></a>
-
         <button
           class="header__toggle"
           type="button"
@@ -27,27 +38,25 @@
           aria-expanded="false"
           aria-controls="site-menu"
         >
-          <span class="header__toggle-line"></span>
-          <span class="header__toggle-line"></span>
-          <span class="header__toggle-line"></span>
+          <span class="header__toggle-line"></span
+          ><span class="header__toggle-line"></span
+          ><span class="header__toggle-line"></span>
         </button>
-
         <a class="header__book link-more" href="#book" aria-label="Book a table"
           >Reserve</a
         >
-
         <div class="header__menu">
           <ul class="header__list" id="site-menu">
             <li class="header__list-item">
               <a
                 class="header__list-link"
-                href="restaurant-v2.html"
+                href="restaurant.html"
                 aria-current="page"
                 >Restaurant</a
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="index.html#kitchen">Kitchen</a>
+              <a class="header__list-link" href="menu.html">Kitchen</a>
             </li>
             <li class="header__list-item">
               <a class="header__list-link" href="oysters-bubbles.html"
@@ -55,28 +64,17 @@
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="index.html#steak-lobster"
+              <a class="header__list-link" href="steak-lobster.html"
                 >Steak &amp; Lobster</a
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="index.html#cellar-bar"
-                >Cellar &amp; Bar</a
+              <a class="header__list-link" href="wines-bar.html"
+                >Wines &amp; Bar</a
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="#visit">Visit</a>
-            </li>
-            <li class="header__list-item header__list-item--lang">
-              <button
-                class="header__lang"
-                type="button"
-                data-lang="en"
-                aria-label="Language: English. Switch to Greek"
-              >
-                <span class="header__lang-option" aria-hidden="true">En</span>
-                <span class="header__lang-option" aria-hidden="true">El</span>
-              </button>
+              <a class="header__list-link" href="index.html#visit">Visit</a>
             </li>
           </ul>
           <div class="header__right">
@@ -88,246 +86,159 @@
       </nav>
     </header>
     <main>
-      <!--========== RESTAURANT HERO ==========-->
-      <section class="restaurant-hero" aria-labelledby="page-title">
-        <div class="wrapper restaurant-hero__wrapper">
-          <h1
-            id="page-title"
-            class="restaurant-hero__title"
-            data-reveal="title"
-          >
-            The
-            <span class="restaurant-hero__title-line">Restaurant</span>
-          </h1>
-
-          <img
-            class="restaurant-hero__img"
-            src="assets/images/new-images/kk-image-17.webp"
-            width="2400"
-            height="1536"
-            alt="The terrace of Estia under the reed roof, the lake beyond"
-            fetchpriority="high"
-            data-reveal="photo"
-          />
-        </div>
-      </section>
-
-      <!-- <div class="restaurant-teaser__dancers" aria-hidden="true">
-          <img
-            class="restaurant-teaser__dancer"
-            src="assets/elements/estia-dancer-1.webp"
-            width="265"
-            height="360"
-            loading="lazy"
-            alt=""
-          />
-          <img
-            class="restaurant-teaser__dancer"
-            src="assets/elements/estia-dancer-2.webp"
-            width="243"
-            height="360"
-            loading="lazy"
-            alt=""
-          />
-          <img
-            class="restaurant-teaser__dancer"
-            src="assets/elements/estia-dancer-3.webp"
-            width="374"
-            height="360"
-            loading="lazy"
-            alt=""
-          />
-          <img
-            class="restaurant-teaser__dancer"
-            src="assets/elements/estia-dancer-4.webp"
-            width="462"
-            height="360"
-            loading="lazy"
-            alt=""
-          />
-        </div>-->
-
-      <!--========== RESTAURANT STORY ==========-->
-      <section class="restaurant-story">
-        <div class="wrapper restaurant-story__wrapper">
-          <p class="restaurant-story__text">
-            In ancient Greece,
-            <span
-              class="restaurant-story__accent restaurant-story__accent--blue"
-              >Estia</span
-            >
-            was the goddess of the
-            <span class="restaurant-story__accent restaurant-story__accent--red"
-              >hearth</span
-            >, symbolizing warmth and hospitality. Inspired by her name, we have
-            created a space that blends
-            <span class="restaurant-story__accent restaurant-story__accent--red"
-              >Minoan</span
-            >
-            and
-            <span
-              class="restaurant-story__accent restaurant-story__accent--blue"
-              >Greek island</span
-            >
-            essences. Here, every corner breathes tradition, and every moment
-            feels like a warm welcome into the heart of history. Estia has been
-            dedicated to crafting a warm and welcoming experience inspired by
-            the roots of
-            <span class="restaurant-story__accent restaurant-story__accent--red"
-              >Cretan</span
-            >
-            and
-            <span
-              class="restaurant-story__accent restaurant-story__accent--blue"
-              >Greek island</span
-            >
-            culture. Our philosophy blends modern elegance with timeless
-            tradition, celebrating authentic flavors and genuine hospitality.
-          </p>
-        </div>
-      </section>
-
-      <!--========== RESTAURANT GRID ==========-->
-      <section class="restaurant-grid" aria-label="Photos of the restaurant">
-        <div class="wrapper restaurant-grid__wrapper">
-          <img
-            class="restaurant-grid__img restaurant-grid__img--table"
-            src="assets/images/new-images/kk-image-18.webp"
-            width="2400"
-            height="1600"
-            loading="lazy"
-            alt="A table set with plates, glasses and a lantern on a cushioned bench at Estia"
-          />
-          <img
-            class="restaurant-grid__img restaurant-grid__img--church"
-            src="assets/images/new-images/kk-image-8.webp"
-            width="2400"
-            height="1600"
-            loading="lazy"
-            alt="Cushioned benches and tables over the water at Estia, with the lake beyond the palm"
-          />
-          <img
-            class="restaurant-grid__img restaurant-grid__img--bar"
-            src="assets/images/new-images/kk-image-1.webp"
-            width="2400"
-            height="1600"
-            loading="lazy"
-            alt="The Estia bar with its lit shelves and stools, and tables set in front"
-          />
-          <img
-            class="restaurant-grid__img restaurant-grid__img--area"
-            src="assets/images/new-images/kk-image-16.webp"
-            width="1200"
-            height="1600"
-            loading="lazy"
-            alt="The Estia sign and the terrace under the reed roof, with a stone floor and a plant in a clay pot"
-          />
-        </div>
-      </section>
-
-      <!--========== RESTAURANT INFO ==========-->
-      <section class="restaurant-info" aria-label="About the restaurant">
-        <div class="wrapper restaurant-info__wrapper">
-          <p class="restaurant-info__text">
-            Estia brings
-            <span class="restaurant-info__accent--red">Cretan</span> and
-            <span class="restaurant-info__accent--blue">Greek island</span>
-            tradition to a modern table. Come for oysters,
-            <span class="restaurant-info__accent--blue">seafood</span> and prime
-            cuts, Cretan <span class="restaurant-info__accent--red">wines</span>
-            and cocktails from our bar, and stay for the lake. Our menu is
-            created by [NAME].
-          </p>
-          <p class="restaurant-info__text">
-            Eat on the covered terrace, by the lake, with fans to keep the air
-            moving.
-          </p>
-          <p class="restaurant-info__text">
-            We are open from May to 25 October. <br />
-            We accept cards and cash.
-          </p>
-          <!-- TO CONFIRM WITH THE CLIENT (phone call), then add to the text (and replace [NAME] above):
-          Owner and manager: Μάνος Αφορτακός (check the English spelling).
-          -->
-        </div>
-      </section>
-
-      <!--========== BOOK SECTION ==========-->
-      <section id="book" class="book">
-        <div class="wrapper book__wrapper">
-          <div class="book__info">
-            <h2 class="book__title">
-              Book<br />
-              a table
-            </h2>
-            <p class="book__text">Pick a day, bring your people.</p>
-            <div class="book__links">
-              <a class="button-main book__link" href="#">Reserve Online</a>
-              <a class="link-more book__phone" href="tel:+306970240215"
-                >Call 697 024 0215</a
-              >
-            </div>
-          </div>
-          <div class="book__image">
+      <!--========== PAGE HERO ==========-->
+      <section class="page-hero">
+        <div class="page-hero__wrapper">
+          <h1 class="page-hero__title">The<br />Restaurant</h1>
+          <div class="page-hero__photo">
             <img
-              class="book__img"
-              src="assets/images/book/table-steak-lobster.webp"
-              alt="Steak and lobster on a wooden board, shared by two guests at Estia"
+              class="page-hero__img"
+              src="assets/images/restaurant/sofa-lake-rock.webp"
+              width="1900"
+              height="1267"
+              alt="Tables set along a cushioned bench, the rock and the lake behind"
+              fetchpriority="high"
+              style="object-position: 62% 50%"
             />
           </div>
         </div>
       </section>
 
-      <!--========== VISIT SECTION ==========-->
-      <section id="visit" class="visit">
-        <div class="visit__wrapper wrapper">
-          <h2 class="visit__title">Visit</h2>
-          <div class="visit__info">
-            <div class="visit__address">
-              <h3 class="visit__address-title">Address</h3>
-              <div class="visit__address-content">
-                <address class="visit__address-text">
-                  Omirou 17,<br />
-                  72100 Agios Nikolaos,<br />
-                  Crete
-                </address>
-                <a
-                  class="link-more visit__address-link"
-                  href="https://maps.app.goo.gl/X2wTBFj1Px79zTMM8"
-                  >Get Directions</a
-                >
-              </div>
-            </div>
-            <div class="visit__hours">
-              <h3 class="visit__hours-title">Opening Hours</h3>
-              <p class="visit__hours-text">Temporarily closed</p>
-            </div>
-            <div class="visit__phone">
-              <h3 class="visit__phone-title">Phone</h3>
-              <a class="visit__phone-link" href="tel:+306970240215"
-                >+30 697 024 0215</a
-              >
-            </div>
-            <div class="visit__email">
-              <h3 class="visit__email-title">Email</h3>
-              <a
-                class="visit__email-link"
-                href="mailto:estia.bar.kitchen@gmail.com"
-                >estia.bar.kitchen@gmail.com</a
-              >
+      <!--========== STORY ==========-->
+      <section id="story" class="split split--sand">
+        <div class="split__wrapper">
+          <div class="split__media">
+            <img
+              class="split__img"
+              src="assets/images/restaurant/apron-bread.webp"
+              width="1300"
+              height="1731"
+              alt="Bread, salt and olive oil carried on a tray, in an Estia apron"
+              loading="lazy"
+              style="object-position: 50% 40%"
+            />
+          </div>
+          <div class="split__info">
+            <p class="story__lead">
+              In ancient Greece,
+              <span class="story__accent--blue">Estia</span> was the goddess of
+              the <span class="story__accent--red">hearth</span>, symbolizing
+              warmth and hospitality.
+            </p>
+            <div class="story__columns">
+              <p class="story__text">
+                Inspired by her name, we have created a space that blends Minoan
+                and Greek island essences. Here, every corner breathes
+                tradition, and every moment feels like a warm welcome into the
+                heart of history.
+              </p>
+              <p class="story__text">
+                Estia has been dedicated to crafting a warm and welcoming
+                experience inspired by the roots of Cretan and Greek island
+                culture. Our philosophy blends modern elegance with timeless
+                tradition, celebrating authentic flavors and genuine
+                hospitality.
+              </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div class="visit__media">
+      <!--========== LAKE ==========-->
+      <section id="lake" class="banner">
+        <img
+          class="banner__img"
+          src="assets/images/restaurant/lake-boats.webp"
+          width="1800"
+          height="2400"
+          alt="Fishing boats on Lake Voulismeni"
+          loading="lazy"
+          style="object-position: 50% 80%"
+        />
+        <div class="banner__info">
+          <h2 class="banner__title">The Lake</h2>
+          <div class="banner__side">
+            <p class="banner__text">
+              Come for oysters, seafood and prime cuts, and stay for the lake.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!--========== TERRACE ==========-->
+      <section id="terrace" class="terrace">
+        <div class="terrace__wrapper">
+          <div class="terrace__info">
+            <h2 class="terrace__title">The Terrace</h2>
+            <p class="terrace__text">
+              Eat on the covered terrace, by the lake, with fans to keep the air
+              moving.
+            </p>
+            <a class="terrace__link link-more" href="#book">Book a table</a>
+          </div>
+          <img
+            class="terrace__img terrace__img--small"
+            src="assets/images/restaurant/table-set.webp"
+            width="1300"
+            height="867"
+            alt="A table set for four beside a cushioned bench"
+            loading="lazy"
+          />
+          <img
+            class="terrace__img terrace__img--tall"
+            src="assets/images/restaurant/terrace-lake.webp"
+            width="2200"
+            height="1467"
+            alt="The terrace of Estia under the reed roof, open to the lake"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!--========== BAR ==========-->
+      <section id="bar" class="split split--sand split--wide">
+        <div class="split__wrapper">
+          <div class="split__media">
             <img
-              class="visit__media-img"
-              src="assets/images/visit/estia-sign-palm.webp"
-              alt=""
+              class="split__img"
+              src="assets/images/restaurant/bar-front.webp"
+              width="1900"
+              height="1267"
+              alt="The Estia bar with its lit shelves and three stools"
+              loading="lazy"
+              style="object-position: 35% 50%"
             />
+          </div>
+          <div class="split__info">
+            <h2 class="split__title">The Bar</h2>
+            <p class="split__text">Cretan wines and cocktails from our bar.</p>
+            <ul class="split__list">
+              <li class="split__item split__item--single">
+                <p class="split__name">Open May to October</p>
+              </li>
+              <li class="split__item split__item--single">
+                <p class="split__name">Cards and cash</p>
+              </li>
+            </ul>
+            <a class="split__link link-more" href="wines-bar.html#bar"
+              >Open the bar</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!--========== BOOK LINE ==========-->
+      <section id="book" class="book-line">
+        <div class="wrapper book-line__wrapper">
+          <h2 class="book-line__title">Book a table</h2>
+          <div class="book-line__links">
+            <a class="button-main book-line__link" href="#">Reserve Online</a
+            ><a class="link-more" href="tel:+306970240215">Call 697 024 0215</a>
           </div>
         </div>
       </section>
     </main>
+
     <!--========== FOOTER ==========-->
     <footer class="footer">
       <div class="footer__wrapper wrapper">

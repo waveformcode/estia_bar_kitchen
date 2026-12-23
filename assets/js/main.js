@@ -28,21 +28,6 @@ window.matchMedia("(max-width: 1240px)").addEventListener("change", (event) => {
   if (!event.matches) setMenuOpen(false);
 });
 
-/* ========== Language toggle ========== */
-const langButton = document.querySelector(".header__lang");
-
-langButton.addEventListener("click", () => {
-  const next = langButton.dataset.lang === "en" ? "el" : "en";
-
-  langButton.dataset.lang = next;
-  langButton.setAttribute(
-    "aria-label",
-    next === "en"
-      ? "Language: English. Switch to Greek"
-      : "Language: Greek. Switch to English",
-  );
-});
-
 /* ========== Hero intro: words meet, travel to the corners, photo opens ========== */
 const root = document.documentElement;
 const hero = document.querySelector(".hero");
@@ -83,14 +68,25 @@ const playIntro = async () => {
         { opacity: 0, transform: `${from} translateY(40px)` },
         { opacity: 1, transform: from },
       ],
-      { duration: 500, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
+      {
+        duration: 500,
+        delay,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+        fill: "both",
+      },
     );
-    word.animate([{ opacity: 1, transform: from }, { opacity: 1, transform: "none" }], {
-      duration: 900,
-      delay: 850,
-      easing: "cubic-bezier(0.87, 0, 0.13, 1)",
-      fill: "forwards",
-    });
+    word.animate(
+      [
+        { opacity: 1, transform: from },
+        { opacity: 1, transform: "none" },
+      ],
+      {
+        duration: 900,
+        delay: 850,
+        easing: "cubic-bezier(0.87, 0, 0.13, 1)",
+        fill: "forwards",
+      },
+    );
   });
 
   photo.animate(
@@ -98,7 +94,12 @@ const playIntro = async () => {
       { opacity: 0, scale: 1.15 },
       { opacity: 1, scale: 1 },
     ],
-    { duration: 1300, delay: 1100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
+    {
+      duration: 1300,
+      delay: 1100,
+      easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+      fill: "both",
+    },
   );
 
   fades.forEach((element) => {
@@ -128,10 +129,10 @@ if (hero && root.classList.contains("has-intro")) {
 /* ========== Motion: titles, photos, handwriting and dancers ========== */
 const reveals = {
   title:
-    ".restaurant-hero__title, .restaurant-story__title, .restaurant-teaser__title, .kitchen__title, .oysters-bubbles__title, .steak-lobsters__title, .cellar-bar__title, .book__title, .visit__title",
+    ".restaurant-teaser__title, .kitchen__title, .oysters-bubbles__title, .steak-lobsters__title, .wines-bar__title, .book__title, .visit__title, .split__title, .terrace__title, .banner__title, .book-line__title",
   photo:
-    ".restaurant-hero__img, .kitchen__image, .oysters-bubbles__img, .steak-lobsters__img, .cellar-bar__img, .book__img, .visit__media-img",
-  write: ".restaurant-teaser__verse, .estia-verse-crete, .kicker, .footer__title",
+    ".restaurant-teaser__img, .kitchen__image, .steak-lobsters__img, .wines-bar__img, .book__img, .visit__img, .split__img, .terrace__img",
+  write: ".kicker, .footer__title",
   pop: ".restaurant-teaser__dancer",
 };
 
@@ -139,7 +140,7 @@ if (
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
   "IntersectionObserver" in window
 ) {
-  // which element to reveal when the watched one comes into view
+  // which elements to reveal when the watched one comes into view
   const targets = new Map();
 
   const revealObserver = new IntersectionObserver(
@@ -148,21 +149,23 @@ if (
         .filter((entry) => entry.isIntersecting)
         .forEach(({ target }, index) => {
           // things that arrive together follow one another
-          const element = targets.get(target);
-          element.style.setProperty("--reveal-delay", `${index * 0.12}s`);
-          element.classList.add("is-in");
+          targets.get(target).forEach((element) => {
+            element.style.setProperty("--reveal-delay", `${index * 0.12}s`);
+            element.classList.add("is-in");
+          });
           revealObserver.unobserve(target);
         });
     },
-    { rootMargin: "0px 0px -8% 0px" },
+    // the top margin also catches what a fast scroll has already passed
+    { rootMargin: "9999px 0px -8% 0px" },
   );
 
   Object.entries(reveals).forEach(([type, selector]) => {
     document.querySelectorAll(selector).forEach((element) => {
       element.dataset.reveal = type;
-      // a clipped photo inside a sideways scroller is never "seen", so watch its parent
+      // a clipped photo is hard to "see", so watch the box around it
       const watched = type === "photo" ? element.parentElement : element;
-      targets.set(watched, element);
+      targets.set(watched, [...(targets.get(watched) ?? []), element]);
       revealObserver.observe(watched);
     });
   });
@@ -189,7 +192,8 @@ if (menuNav) {
       const linkBox = link.getBoundingClientRect();
       const navBox = menuNav.getBoundingClientRect();
       menuNav.scrollBy({
-        left: linkBox.left + linkBox.width / 2 - (navBox.left + navBox.width / 2),
+        left:
+          linkBox.left + linkBox.width / 2 - (navBox.left + navBox.width / 2),
         behavior: "smooth",
       });
     });

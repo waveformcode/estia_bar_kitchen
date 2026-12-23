@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wines &amp; Bar · Estia Bar &amp; Kitchen</title>
+    <meta
+      name="description"
+      content="Champagne, Greek sparkling and sweet wines, cocktails and Greek spirits by Lake Voulismeni in Agios Nikolaos, Crete."
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/Regarn-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/shared.css" />
+    <link rel="stylesheet" href="assets/css/subpages.css" />
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body id="top">
+    <!--========== HEADER ==========-->
+    <header class="header">
+      <nav class="header__nav" aria-label="Main">
+        <a class="header__logo-link" href="index.html"
+          ><img
+            class="header__logo-img"
+            src="assets/logo-full.svg"
+            alt="Estia Bar &amp; Kitchen"
+        /></a>
+        <button
+          class="header__toggle"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span class="header__toggle-line"></span
+          ><span class="header__toggle-line"></span
+          ><span class="header__toggle-line"></span>
+        </button>
+        <a class="header__book link-more" href="#book" aria-label="Book a table"
+          >Reserve</a
+        >
+        <div class="header__menu">
+          <ul class="header__list" id="site-menu">
+            <li class="header__list-item">
+              <a class="header__list-link" href="restaurant.html">Restaurant</a>
+            </li>
+            <li class="header__list-item">
+              <a class="header__list-link" href="menu.html">Kitchen</a>
+            </li>
+            <li class="header__list-item">
+              <a class="header__list-link" href="oysters-bubbles.html"
+                >Oysters &amp; Bubbles</a
+              >
+            </li>
+            <li class="header__list-item">
+              <a class="header__list-link" href="steak-lobster.html"
+                >Steak &amp; Lobster</a
+              >
+            </li>
+            <li class="header__list-item">
+              <a
+                class="header__list-link"
+                href="wines-bar.html"
+                aria-current="page"
+                >Wines &amp; Bar</a
+              >
+            </li>
+            <li class="header__list-item">
+              <a class="header__list-link" href="index.html#visit">Visit</a>
+            </li>
+          </ul>
+          <div class="header__right">
+            <div class="header__button">
+              <a class="link-more" href="#book">Reserve</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <!--========== PAGE HERO ==========-->
+      <section class="page-hero">
+        <div class="page-hero__wrapper">
+          <h1 class="page-hero__title">Wines<br />&amp; Bar</h1>
+          <div class="page-hero__photo">
+            <img
+              class="page-hero__img"
+              src="assets/images/wines-bar/table-cocktails.webp"
+              width="1600"
+              height="2133"
+              alt="Two cocktails among small plates on a table by the lake"
+              fetchpriority="high"
+              style="object-position: 50% 60%"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!--========== WINES ==========-->
+      <section id="wines" class="split split--sand">
+        <div class="split__wrapper">
+          <div class="split__media">
+            <img
+              class="split__img"
+              src="assets/images/wines-bar/wine-lake-view.webp"
+              width="1300"
+              height="1731"
+              alt="A glass of red wine and a lobster dish in front of the lake"
+              loading="lazy"
+              style="object-position: 50% 65%"
+            />
+          </div>
+          <div class="split__info">
+            <h2 class="split__title">The Wines</h2>
+            <p class="split__text">
+              Champagne, Greek sparkling and sweet wines from Crete, Kefalonia
+              and Santorini.
+            </p>
+            <ul class="split__list">
+              <li class="split__item">
+                <h3 class="split__name">Drappier Carte d’Or</h3>
+                <p class="split__note">Brut NV, Champagne, France</p>
+              </li>
+              <li class="split__item">
+                <h3 class="split__name">Amalia Rosé</h3>
+                <p class="split__note">Brut NV, Tselepos, Peloponnese</p>
+              </li>
+              <li class="split__item">
+                <h3 class="split__name">Liatiko Liastos</h3>
+                <p class="split__note">2024, Lyrarakis, Crete</p>
+              </li>
+              <li class="split__item">
+                <h3 class="split__name">Vin Doux du Soleil</h3>
+                <p class="split__note">2023, Sclavos, Kefalonia</p>
+              </li>
+              <li class="split__item">
+                <h3 class="split__name">Vinsanto</h3>
+                <p class="split__note">
+                  2015 First Release, Argyros Estate, Santorini
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!--========== BAR ==========-->
+      <section id="bar" class="split split--reverse">
+        <div class="split__wrapper">
+          <div class="split__media">
+            <img
+              class="split__img"
+              src="assets/images/wines-bar/spritz-fries.webp"
+              width="1300"
+              height="1731"
+              alt="A large glass of gin and tonic beside a bowl of fries"
+              loading="lazy"
+              style="object-position: 50% 50%"
+            />
+          </div>
+          <div class="split__info">
+            <h2 class="split__title">The Bar</h2>
+            <p class="split__text">
+              Cocktails, Greek spirits and long drinks, a few steps from the
+              water.
+            </p>
+            <ul class="split__list">
+              <li class="split__item">
+                <h3 class="split__name">Oyster Gin</h3>
+                <p class="split__note">
+                  Adriatic Sea. Lemon / Lime / 3 cents Dry Tonic
+                </p>
+              </li>
+              <li class="split__item">
+                <h3 class="split__name">Tsikoudia</h3>
+                <p class="split__note">
+                  Lyrarakis Liatiko, or Toplou Monastery Aged Bio
+                </p>
+              </li>
+              <li class="split__item">
+                <h3 class="split__name">Metaxa 12</h3>
+                <p class="split__note">Brandy</p>
+              </li>
+              <li class="split__item">
+                <h3 class="split__name">Espresso Martini</h3>
+                <p class="split__note">Coffee + cocktail</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!--========== OPEN ==========-->
+      <section id="open" class="banner">
+        <img
+          class="banner__img"
+          src="assets/images/wines-bar/bar-tables.webp"
+          width="2200"
+          height="1467"
+          alt="The Estia bar with its lit shelves, tables set in front"
+          loading="lazy"
+          style="object-position: 50% 60%"
+        />
+        <div class="banner__info">
+          <h2 class="banner__title">May to October</h2>
+          <div class="banner__side">
+            <p class="banner__text">We accept cards and cash.</p>
+          </div>
+        </div>
+      </section>
+
+      <!--========== BOOK LINE ==========-->
+      <section id="book" class="book-line">
+        <div class="wrapper book-line__wrapper">
+          <h2 class="book-line__title">Book a table</h2>
+          <div class="book-line__links">
+            <a class="button-main book-line__link" href="#">Reserve Online</a
+            ><a class="link-more" href="tel:+306970240215">Call 697 024 0215</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--========== FOOTER ==========-->
+    <footer class="footer">
+      <div class="footer__wrapper wrapper">
+        <!-- FOOTER SOCIAL -->
+        <nav class="footer__nav" aria-label="Social media">
+          <h2 class="footer__title">Stories from the lake</h2>
+          <ul class="footer__list">
+            <li class="footer__list-item">
+              <a
+                class="footer__list-link"
+                href="https://www.instagram.com/estia.bar.kitchen/?hl=en"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              >
+            </li>
+
+            <li class="footer__list-item footer__list-item--book">
+              <a class="footer__list-link link-more" href="#book"
+                >Book a table</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <a class="footer__logo-link" href="#top" aria-label="Back to top">
+          <img class="footer__logo" src="assets/logo-full.svg" alt="" />
+        </a>
+
+        <div class="footer__bottom">
+          <p class="footer__copyright">&copy; 2026 Estia Bar &amp; Kitchen</p>
+          <p class="footer__credit">
+            Website by
+            <a
+              class="footer__credit-link"
+              href="https://…"
+              target="_blank"
+              rel="noopener"
+              >Digiko</a
+            >
+          </p>
+          <p class="footer__policy">
+            <a class="footer__policy-link" href="policy.html"
+              >Policy &amp; Cookies</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

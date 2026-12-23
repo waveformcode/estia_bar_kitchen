@@ -3,36 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Menu · Estia Bar &amp; Kitchen</title>
+    <title>Kitchen Menu · Estia Bar &amp; Kitchen</title>
     <meta
       name="description"
-      content="The menu at Estia Bar &amp; Kitchen on Lake Voulismeni, Agios Nikolaos: appetizers, meze, pasta, steak and lobster, oysters and desserts."
+      content="The menu of Estia Bar &amp; Kitchen in Agios Nikolaos: appetizers, meze, salads, pasta, mains, steak, lobster, oysters and desserts."
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/Regarn-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/shared.css" />
+    <link rel="stylesheet" href="assets/css/subpages.css" />
     <link rel="stylesheet" href="assets/css/menu.css" />
     <script src="assets/js/main.js" defer></script>
-    <script>
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("has-intro");
-        // never leave the page hidden if the script fails to load
-        setTimeout(() => {
-          document.documentElement.classList.remove("has-intro");
-        }, 6000);
-      }
-    </script>
   </head>
-  <body>
+  <body id="top">
     <!--========== HEADER ==========-->
     <header class="header">
       <nav class="header__nav" aria-label="Main">
-        <a class="header__logo-link" href="index.html">
-          <img
+        <a class="header__logo-link" href="index.html"
+          ><img
             class="header__logo-img"
             src="assets/logo-full.svg"
             alt="Estia Bar &amp; Kitchen"
         /></a>
-
         <button
           class="header__toggle"
           type="button"
@@ -40,73 +38,66 @@
           aria-expanded="false"
           aria-controls="site-menu"
         >
-          <span class="header__toggle-line"></span>
-          <span class="header__toggle-line"></span>
-          <span class="header__toggle-line"></span>
+          <span class="header__toggle-line"></span
+          ><span class="header__toggle-line"></span
+          ><span class="header__toggle-line"></span>
         </button>
-
-        <a class="header__book link-more" href="#" aria-label="Book a table"
+        <a class="header__book link-more" href="#book" aria-label="Book a table"
           >Reserve</a
         >
-
         <div class="header__menu">
           <ul class="header__list" id="site-menu">
             <li class="header__list-item">
-              <a class="header__list-link" href="index.html#restaurant"
-                >Restaurant</a
+              <a class="header__list-link" href="restaurant.html">Restaurant</a>
+            </li>
+            <li class="header__list-item">
+              <a class="header__list-link" href="menu.html" aria-current="page"
+                >Kitchen</a
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="index.html#kitchen">Kitchen</a>
-            </li>
-            <li class="header__list-item">
-              <a class="header__list-link" href="index.html#oysters-bubbles"
+              <a class="header__list-link" href="oysters-bubbles.html"
                 >Oysters &amp; Bubbles</a
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="#steak-lobster"
+              <a class="header__list-link" href="steak-lobster.html"
                 >Steak &amp; Lobster</a
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="index.html#cellar-bar"
-                >Cellar &amp; Bar</a
+              <a class="header__list-link" href="wines-bar.html"
+                >Wines &amp; Bar</a
               >
             </li>
             <li class="header__list-item">
               <a class="header__list-link" href="index.html#visit">Visit</a>
             </li>
-            <li class="header__list-item header__list-item--lang">
-              <button
-                class="header__lang"
-                type="button"
-                data-lang="en"
-                aria-label="Language: English. Switch to Greek"
-              >
-                <span class="header__lang-option" aria-hidden="true">En</span>
-                <span class="header__lang-option" aria-hidden="true">El</span>
-              </button>
-            </li>
           </ul>
           <div class="header__right">
             <div class="header__button">
-              <a class="link-more" href="#">Reserve</a>
+              <a class="link-more" href="#book">Reserve</a>
             </div>
           </div>
         </div>
       </nav>
     </header>
     <main>
-      <!--========== MENU HERO ==========-->
-      <section class="menu-hero">
-        <img
-          alt=""
-          class="menu-hero__shell"
-          src="assets/elements/estia-shell.svg"
-        />
-        <div class="wrapper menu-hero__wrapper">
-          <h1 class="menu-hero__title">Kitchen Menu</h1>
+      <!--========== PAGE HERO ==========-->
+      <section class="page-hero">
+        <div class="page-hero__wrapper">
+          <h1 class="page-hero__title">Kitchen<br />Menu</h1>
+          <div class="page-hero__photo">
+            <img
+              class="page-hero__img"
+              src="assets/images/menu/shrimp-saganaki.webp"
+              width="1600"
+              height="2131"
+              alt="Shrimp saganaki with feta in a black pan"
+              fetchpriority="high"
+              style="object-position: 50% 52%"
+            />
+          </div>
         </div>
       </section>
 
@@ -132,617 +123,658 @@
         </ul>
       </nav>
 
-      <!--========== APETIZERS ==========-->
-      <section class="menu-group" id="appetizers">
-        <div class="wrapper menu-group__wrapper">
-          <div class="menu-group__head">
-            <h2 class="menu-group__title">appetizers</h2>
-          </div>
-          <div class="menu-group__body">
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">Earth. Olive. Sea.</h3>
-                <p class="menu-item__text">
-                  Slow-fermented sourdough bread, Estia extra virgin olive oil,
-                  sea salt flakes &amp; wild Cretan herbs
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Taramas</h3>
-                <p class="menu-item__text">Tarama mousse with olive oil</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Tzatziki</h3>
-                <p class="menu-item__text">Black garlic &amp; dill oil</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Hummus</h3>
-                <p class="menu-item__text">Tahini, smoked paprika</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Cretan Cheese Loukoumades</h3>
-                <p class="menu-item__text">
-                  Fried graviera &amp; feta cheese balls with tomato jam
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Hand-Cut Potato Fries</h3>
-                <p class="menu-item__text">Sea salt flakes &amp; oregano</p>
-              </li>
-            </ul>
-          </div>
-        </div>
+      <!--========== MENU TABLE ==========-->
+      <div class="menu-table">
+        <div class="wrapper menu-table__wrapper">
+          <div class="menu-sheet">
+            <!--========== APPETIZERS ==========-->
+            <section class="menu-group" id="appetizers">
+              <h2 class="menu-group__title">appetizers</h2>
+              <ul class="menu-group__list">
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Earth. Olive. Sea.</h3>
+                  <p class="menu-item__text">
+                    Slow-fermented sourdough bread, Estia extra virgin olive
+                    oil, sea salt flakes &amp; wild Cretan herbs
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Taramas</h3>
+                  <p class="menu-item__text">Tarama mousse with olive oil</p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Tzatziki</h3>
+                  <p class="menu-item__text">Black garlic &amp; dill oil</p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Hummus</h3>
+                  <p class="menu-item__text">Tahini, smoked paprika</p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Cretan Cheese Loukoumades</h3>
+                  <p class="menu-item__text">
+                    Fried graviera &amp; feta cheese balls with tomato jam
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Hand-Cut Potato Fries</h3>
+                  <p class="menu-item__text">Sea salt flakes &amp; oregano</p>
+                </li>
+              </ul>
+            </section>
 
-        <img
-          alt=""
-          class="menu-group__wave"
-          src="assets/elements/estia-wave.png"
-        />
-      </section>
-
-      <!--========== MEZE ==========-->
-      <section class="menu-group" id="meze">
-        <div class="wrapper menu-group__wrapper">
-          <div class="menu-group__head">
-            <h2 class="menu-group__title">meze</h2>
-          </div>
-          <div class="menu-group__body">
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">Tuna Tartare</h3>
-                <p class="menu-item__text">
-                  Cucumber, pickled ginger, black garlic
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Sea Bass Ceviche</h3>
-                <p class="menu-item__text">Verjus, grape, chili, seaweed</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Grilled Octopus</h3>
-                <p class="menu-item__text">
-                  Yellow split pea purée, onions, capers
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Fried Calamari</h3>
-                <p class="menu-item__text">Tartar sauce</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Shrimp Saganaki</h3>
-                <p class="menu-item__text">
-                  Roasted tomatoes, parsley pesto, feta
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Beef Meatballs</h3>
-                <p class="menu-item__text">Soft pita, yogurt, tomato sauce</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Stifado on Cretan Pita</h3>
-                <p class="menu-item__text">
-                  slow-cooked beef, tomato, crispy onion, stifado mayonnaise
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <img
-          alt=""
-          class="menu-group__wave"
-          src="assets/elements/estia-wave.png"
-        />
-      </section>
-
-      <!--========== SALADS ==========-->
-      <section class="menu-group" id="salads">
-        <div class="wrapper menu-group__wrapper">
-          <div class="menu-group__head">
-            <h2 class="menu-group__title">salads</h2>
-          </div>
-          <div class="menu-group__body">
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">Greek</h3>
-                <p class="menu-item__text">
-                  Cherry tomatoes, capers, carob rusk, feta, Estia olive oil
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Burrata</h3>
-                <p class="menu-item__text">
-                  Grated rusk, cherry tomatoes, basil pesto, strawberries
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Quinoa</h3>
-                <p class="menu-item__text">
-                  Black-eyed peas, vegetables, avocado, dressing with orange
-                  marmalade
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Chèvre</h3>
-                <p class="menu-item__text">
-                  Goat cheese, carrot, sun-dried tomato, seasonal fruits,
-                  croutons, balsamic vinaigrette
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <img
-          alt=""
-          class="menu-group__wave"
-          src="assets/elements/estia-wave.png"
-        />
-      </section>
-
-      <!--========== PASTA ==========-->
-      <section class="menu-group" id="pasta">
-        <div class="wrapper menu-group__wrapper">
-          <div class="menu-group__head">
-            <h2 class="menu-group__title">pasta + risotto</h2>
-          </div>
-          <div class="menu-group__body">
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">Mushroom Risotto</h3>
-                <p class="menu-item__text">
-                  Mushroom ragù, San Michali cheese, Syros
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Shrimp Orzotto</h3>
-                <p class="menu-item__text">
-                  Confit cherry tomatoes, Kozani saffron, anthotyros cheese
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Beef Cheeks</h3>
-                <p class="menu-item__text">
-                  slow-cooked with Cretan pasta “striftaria” &amp; aged graviera
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Lobster Tail Giouvetsi</h3>
-                <p class="menu-item__text">
-                  Handmade orzo, shelfish Bisque, confit cherry tomatoes
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <img
-          alt=""
-          class="menu-group__wave"
-          src="assets/elements/estia-wave.png"
-        />
-      </section>
-
-      <!--========== MAIN DISHES ==========-->
-      <section class="menu-group" id="main-dishes">
-        <div class="wrapper menu-group__wrapper">
-          <div class="menu-group__head">
-            <h2 class="menu-group__title">main</h2>
-          </div>
-          <div class="menu-group__body">
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Dry Aged Flat Iron Tagliata Steak (300g)
-                </h3>
-                <p class="menu-item__text">
-                  Crushed potatoes with spices, chimichurri sauce
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Pork Fillet</h3>
-                <p class="menu-item__text">
-                  with mustard sauce, basil &amp; thyme, garlic purée and
-                  crushed potatoes with herbs
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Moussaka</h3>
-                <p class="menu-item__text">
-                  Minced lamb, baharat, béchamel with goat milk
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Rooster Gyros</h3>
-                <p class="menu-item__text">
-                  Slow-roasted rooster, hand-carved, Cretan pita, hand-cut
-                  fries, tomato, onion &amp; tzatziki
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Grilled Sea Bass Fillet</h3>
-                <p class="menu-item__text">
-                  steamed vegetables with chimichurri, olive oil &amp; lemon
-                  dressing
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <img
-          alt=""
-          class="menu-group__wave"
-          src="assets/elements/estia-wave.png"
-        />
-      </section>
-
-      <!--========== STEAK LOBSTER ==========-->
-      <section class="menu-group" id="steak-lobster">
-        <div class="wrapper menu-group__wrapper">
-          <div class="menu-group__head">
-            <h2 class="menu-group__title">steak + lobster</h2><img
+            <img
+              class="menu-group__wave"
+              src="assets/elements/estia-wave.png"
               alt=""
-              class="menu-group__img menu-group__img--art"
-              src="assets/elements/art-cow-lobster.png"
             />
-          </div>
-          <div class="menu-group__body">
-            <h3 class="menu-group__subtitle">steak</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">Flat Iron “Tagliata” Steak</h3>
-                <p class="menu-item__text">Aberdeen Angus, Dry Aged, Greece</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">New York Strip</h3>
-                <p class="menu-item__text">Balanced, juice, full-bodied</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Entrecôte “Ribeye”</h3>
-                <p class="menu-item__text">Rich, buttery, intensely marbled</p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">lobster</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Whole Grilled Lobster<span class="menu-item__price"
-                    >+ 8€ / person</span
-                  >
-                </h3>
-                <p class="menu-item__text">
-                  Steamed vegetables or pasta with shelfish bisque and tomatoes
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Lobster Tail Giouvetsi</h3>
-                <p class="menu-item__text">
-                  Handmade orzo, shellfish bisque, confit cherry tomatoes
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Lobster Tail</h3>
-                <p class="menu-item__text">with herb butter</p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">surf + turf</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">New York Strip + Lobster Tail</h3>
-                <p class="menu-item__text">
-                  Perfect for sharing (2 people). Served with 2 sides &amp; 2
-                  sauces
-                </p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">sides</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">Crushed potatoes</h3>
-                <p class="menu-item__text">spices</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Hand-Cut Fries</h3>
-                <p class="menu-item__text">truffle mayonnaise</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Grilled artichokes</h3>
-                <p class="menu-item__text">anchovy vinaigrette</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Seasonal Vegetables</h3>
-                <p class="menu-item__text">chimichurri &amp; lemon dressing</p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">sauces</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">BBQ</h3>
-                <p class="menu-item__text">
-                  tomato, ginger &amp; smoked paprika
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Red wine sauce</h3>
-                <p class="menu-item__text">demi-glace with Xinomavro</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Chimichuri</h3>
-                <p class="menu-item__text">Mediterranean herbs</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">Muhammara</h3>
-                <p class="menu-item__text">
-                  roasted Florina peppers, walnuts &amp; spices
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
 
-        <img
-          alt=""
-          class="menu-group__wave"
-          src="assets/elements/estia-wave.png"
-        />
-      </section>
+            <!--========== MEZE ==========-->
+            <section class="menu-group" id="meze">
+              <h2 class="menu-group__title">meze</h2>
+              <ul class="menu-group__list">
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Tuna Tartare</h3>
+                  <p class="menu-item__text">
+                    Cucumber, pickled ginger, black garlic
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Sea Bass Ceviche</h3>
+                  <p class="menu-item__text">Verjus, grape, chili, seaweed</p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Grilled Octopus</h3>
+                  <p class="menu-item__text">
+                    Yellow split pea purée, onions, capers
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Fried Calamari</h3>
+                  <p class="menu-item__text">Tartar sauce</p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Shrimp Saganaki</h3>
+                  <p class="menu-item__text">
+                    Roasted tomatoes, parsley pesto, feta
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Beef Meatballs</h3>
+                  <p class="menu-item__text">Soft pita, yogurt, tomato sauce</p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Stifado on Cretan Pita</h3>
+                  <p class="menu-item__text">
+                    slow-cooked beef, tomato, crispy onion, stifado mayonnaise
+                  </p>
+                </li>
+              </ul>
+            </section>
+          </div>
 
-      <!--========== OYSTERS ==========-->
-      <section class="menu-group menu-group--blue" id="oysters">
-        <div class="wrapper menu-group__wrapper">
-          <div class="menu-group__head">
-            <h2 class="menu-group__title">oysters + bubbles</h2><img
+          <div class="menu-sheet">
+            <!--========== SALADS ==========-->
+            <section class="menu-group" id="salads">
+              <h2 class="menu-group__title">salads</h2>
+              <ul class="menu-group__list">
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Greek</h3>
+                  <p class="menu-item__text">
+                    Cherry tomatoes, capers, carob rusk, feta, Estia olive oil
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Burrata</h3>
+                  <p class="menu-item__text">
+                    Grated rusk, cherry tomatoes, basil pesto, strawberries
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Quinoa</h3>
+                  <p class="menu-item__text">
+                    Black-eyed peas, vegetables, avocado, dressing with orange
+                    marmalade
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Chèvre</h3>
+                  <p class="menu-item__text">
+                    Goat cheese, carrot, sun-dried tomato, seasonal fruits,
+                    croutons, balsamic vinaigrette
+                  </p>
+                </li>
+              </ul>
+            </section>
+
+            <img
+              class="menu-group__wave"
+              src="assets/elements/estia-wave.png"
               alt=""
-              class="menu-group__img menu-group__img--art"
-              src="assets/elements/art-oyster-glass.png"
             />
+
+            <!--========== PASTA + RISOTTO ==========-->
+            <section class="menu-group" id="pasta">
+              <h2 class="menu-group__title">pasta + risotto</h2>
+              <ul class="menu-group__list">
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Mushroom Risotto</h3>
+                  <p class="menu-item__text">
+                    Mushroom ragù, San Michali cheese, Syros
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Shrimp Orzotto</h3>
+                  <p class="menu-item__text">
+                    Confit cherry tomatoes, Kozani saffron, anthotyros cheese
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Beef Cheeks</h3>
+                  <p class="menu-item__text">
+                    slow-cooked with Cretan pasta “striftaria” &amp; aged
+                    graviera
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Lobster Tail Giouvetsi</h3>
+                  <p class="menu-item__text">
+                    Handmade orzo, shellfish bisque, confit cherry tomatoes
+                  </p>
+                </li>
+              </ul>
+            </section>
+
+            <img
+              class="menu-group__wave"
+              src="assets/elements/estia-wave.png"
+              alt=""
+            />
+
+            <!--========== MAIN ==========-->
+            <section class="menu-group" id="main-dishes">
+              <h2 class="menu-group__title">main</h2>
+              <ul class="menu-group__list">
+                <li class="menu-item">
+                  <h3 class="menu-item__name">
+                    Dry Aged Flat Iron Tagliata Steak (300g)
+                  </h3>
+                  <p class="menu-item__text">
+                    Crushed potatoes with spices, chimichurri sauce
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Pork Fillet</h3>
+                  <p class="menu-item__text">
+                    with mustard sauce, basil &amp; thyme, garlic purée and
+                    crushed potatoes with herbs
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Moussaka</h3>
+                  <p class="menu-item__text">
+                    Minced lamb, baharat, béchamel with goat milk
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Rooster Gyros</h3>
+                  <p class="menu-item__text">
+                    Slow-roasted rooster, hand-carved, Cretan pita, hand-cut
+                    fries, tomato, onion &amp; tzatziki
+                  </p>
+                </li>
+                <li class="menu-item">
+                  <h3 class="menu-item__name">Grilled Sea Bass Fillet</h3>
+                  <p class="menu-item__text">
+                    steamed vegetables with chimichurri, olive oil &amp; lemon
+                    dressing
+                  </p>
+                </li>
+              </ul>
+            </section>
           </div>
-          <div class="menu-group__body">
-            <h3 class="menu-group__subtitle">oysters</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">Pacific Oysters</h3>
-                <p class="menu-item__text">
-                  Crassostrea gigas, origin France. Fresh, plump oysters, creamy
-                  texture, delicat briny finish.
-                </p>
-                <ul class="menu-item__sizes">
-                  <li>3 pcs<span class="menu-item__price">21</span></li>
-                  <li>6 pcs<span class="menu-item__price">39</span></li>
-                  <li>9 pcs<span class="menu-item__price">54</span></li>
+
+          <!--========== STEAK + LOBSTER ==========-->
+          <section class="menu-group menu-card" id="steak-lobster">
+            <div class="menu-card__frame">
+              <h2 class="menu-group__title menu-group__title--spaced">
+                steak <span class="menu-group__blue">+ lobster</span>
+              </h2>
+              <div class="menu-card__columns">
+                <div>
+                  <h3 class="menu-card__subtitle menu-group__red">steak</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Flat Iron “Tagliata” Steak
+                      </h4>
+                      <p class="menu-item__text">
+                        Aberdeen Angus, Dry Aged, Greece
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        New York Strip
+                      </h4>
+                      <p class="menu-item__text">
+                        Balanced, juicy, full-bodied
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Entrecôte “Ribeye”
+                      </h4>
+                      <p class="menu-item__text">
+                        Rich, buttery, intensely marbled
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+                <img
+                  class="menu-card__art"
+                  src="assets/elements/art-cow-lobster.png"
+                  alt=""
+                />
+                <div>
+                  <h3 class="menu-card__subtitle menu-group__blue">lobster</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__blue">
+                        Whole Grilled Lobster<span class="menu-item__price"
+                          >+ 8€ / person</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        Steamed vegetables or pasta with shellfish bisque and
+                        tomatoes
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__blue">
+                        Lobster Tail Giouvetsi
+                      </h4>
+                      <p class="menu-item__text">
+                        Handmade orzo, shellfish bisque, confit cherry tomatoes
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__blue">
+                        Lobster Tail
+                      </h4>
+                      <p class="menu-item__text">with herb butter</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="menu-card__columns menu-card__columns--two">
+                <div>
+                  <h3 class="menu-card__subtitle">sides</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Crushed potatoes
+                      </h4>
+                      <p class="menu-item__text">spices</p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Hand-Cut Fries
+                      </h4>
+                      <p class="menu-item__text">truffle mayonnaise</p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Grilled artichokes
+                      </h4>
+                      <p class="menu-item__text">anchovy vinaigrette</p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Seasonal Vegetables
+                      </h4>
+                      <p class="menu-item__text">
+                        chimichurri &amp; lemon dressing
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="menu-card__subtitle">sauces</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">BBQ</h4>
+                      <p class="menu-item__text">
+                        tomato, ginger &amp; smoked paprika
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Red wine sauce
+                      </h4>
+                      <p class="menu-item__text">demi-glace with Xinomavro</p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Chimichurri
+                      </h4>
+                      <p class="menu-item__text">Mediterranean herbs</p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">Muhammara</h4>
+                      <p class="menu-item__text">
+                        roasted Florina peppers, walnuts &amp; spices
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="menu-card__box">
+                <h3 class="menu-card__box-title menu-group__blue">
+                  surf + <span class="menu-group__red">turf</span>
+                </h3>
+                <ul class="menu-group__list">
+                  <li class="menu-item">
+                    <h4 class="menu-item__name">
+                      <span class="menu-group__red">New York Strip</span> +
+                      <span class="menu-group__blue">Lobster Tail</span>
+                    </h4>
+                    <p class="menu-item__text">
+                      Perfect for sharing (2 people). Served with 2 sides &amp;
+                      2 sauces
+                    </p>
+                  </li>
                 </ul>
-                <p class="menu-item__text">
-                  Served with Champagne vinaigrette. Ask for availability.
-                  Perfectly served with: Oyster Gin, Adriatic Sea.
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Oyster Gin, Adriatic Sea<span class="menu-item__price"
-                    >16</span
-                  >
-                </h3>
-                <p class="menu-item__text">Lemon / Lime / 3 cents Dry Tonic</p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">bubbles</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Drappier Carte d’Or Brut NV<span class="menu-item__price"
-                    >16</span
-                  >
-                </h3>
-                <p class="menu-item__text">
-                  Champagne, France. Pinot Noir, Chardonnay, Meunier. Classic
-                  &amp; Structured
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Amalia Rosé Brut NV, Tselepos<span class="menu-item__price"
-                    >12</span
-                  >
-                </h3>
-                <p class="menu-item__text">
-                  Peloponnese PGI, Greece. Moschofilero, Traditional Method.
-                  Aromatic &amp; Delicate
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Prosecco Millesimato Extra Dry, Soffio<span
-                    class="menu-item__price"
-                    >8</span
-                  >
-                </h3>
-                <p class="menu-item__text">
-                  Prosecco DOX, Veneto, Italy. Glera, Charmat Method. Fresh
-                  &amp; Fruity
-                </p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">caviar</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Antonius Oscietra Caviar, 50g / 1.76 oz<span
-                    class="menu-item__price"
-                    >149</span
-                  >
-                </h3>
-                <p class="menu-item__text">
-                  Premium Oscietra sturgeon caviar, sustainably farmed in
-                  Poland. Elegant and buttery, with delicate nutty notes and a
-                  refined finish. Served traditionally with: Warm blinis, Crème
-                  fraîche, Fresh chives, Shallots.
-                </p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">lake romance for two</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  2 glasses of Prosecco Soffio Brut + 4 Oysters<span
-                    class="menu-item__price"
-                    >36</span
-                  >
-                </h3>
-              </li>
-            </ul>
-          </div>
+              </div>
+            </div>
+          </section>
+
+          <!--========== OYSTERS, CAVIAR + BUBBLES ==========-->
+          <section class="menu-group menu-card" id="oysters">
+            <div class="menu-card__frame">
+              <h2
+                class="menu-group__title menu-group__title--spaced menu-group__blue"
+              >
+                oysters... caviar<br />+
+                <span class="menu-group__red">bubbles</span>
+              </h2>
+              <div class="menu-card__columns">
+                <div>
+                  <h3 class="menu-card__subtitle menu-group__blue">oysters</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__blue">
+                        Pacific Oysters
+                      </h4>
+                      <p class="menu-item__text">
+                        Crassostrea gigas, origin France. Fresh, plump oysters,
+                        creamy texture, delicate briny finish.
+                      </p>
+                      <ul class="menu-item__sizes">
+                        <li>3 pcs<span class="menu-item__price">21</span></li>
+                        <li>6 pcs<span class="menu-item__price">39</span></li>
+                        <li>9 pcs<span class="menu-item__price">54</span></li>
+                      </ul>
+                      <p class="menu-item__text">
+                        Served with Champagne vinaigrette. Ask for availability.
+                        Perfectly served with: Oyster Gin, Adriatic Sea.
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__blue">
+                        Oyster Gin, Adriatic Sea<span class="menu-item__price"
+                          >16</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        Lemon / Lime / 3 cents Dry Tonic
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+                <img
+                  class="menu-card__art"
+                  src="assets/elements/art-oyster-glass.png"
+                  alt=""
+                />
+                <div>
+                  <h3 class="menu-card__subtitle menu-group__red">bubbles</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Drappier Carte d’Or Brut NV<span
+                          class="menu-item__price"
+                          >16</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        Champagne, France. Pinot Noir, Chardonnay, Meunier.
+                        Classic &amp; Structured
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Amalia Rosé Brut NV, Tselepos<span
+                          class="menu-item__price"
+                          >12</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        Peloponnese PGI, Greece. Moschofilero, Traditional
+                        Method. Aromatic &amp; Delicate
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__red">
+                        Prosecco Millesimato Extra Dry, Soffio<span
+                          class="menu-item__price"
+                          >8</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        Prosecco DOC, Veneto, Italy. Glera, Charmat Method.
+                        Fresh &amp; Fruity
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="menu-card__columns menu-card__columns--two">
+                <div>
+                  <h3 class="menu-card__subtitle menu-group__blue">caviar</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name menu-group__blue">
+                        Antonius Oscietra Caviar, 50g / 1.76 oz<span
+                          class="menu-item__price"
+                          >149</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        Premium Oscietra sturgeon caviar, sustainably farmed in
+                        Poland. Elegant and buttery, with delicate nutty notes
+                        and a refined finish. Served traditionally with: Warm
+                        blinis, Crème fraîche, Fresh chives, Shallots.
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+                <div class="menu-card__box">
+                  <h3 class="menu-card__box-title menu-group__blue">
+                    lake romance<br />for two
+                  </h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        2 glasses of Prosecco Soffio Brut + 4 Oysters<span
+                          class="menu-item__price"
+                          >36</span
+                        >
+                      </h4>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!--========== DESSERTS ==========-->
+          <section
+            class="menu-group menu-card menu-card--desserts"
+            id="desserts"
+          >
+            <div class="menu-card__frame">
+              <h2 class="menu-group__title menu-group__title--spaced">
+                desserts
+              </h2>
+              <div class="menu-card__columns menu-card__columns--three">
+                <div>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h3 class="menu-item__name">
+                        Tiramisu<span class="menu-item__price">11</span>
+                      </h3>
+                      <p class="menu-item__text">Greek coffee &amp; carob</p>
+                    </li>
+                    <li class="menu-item">
+                      <h3 class="menu-item__name">
+                        Galaktoboureko<span class="menu-item__price">11</span>
+                      </h3>
+                      <p class="menu-item__text">
+                        Caramelized pastry &amp; raki-honey syrup
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h3 class="menu-item__name">
+                        Chocolate mousse<span class="menu-item__price">11</span>
+                      </h3>
+                      <p class="menu-item__text">
+                        Waffle, strawberries &amp; dittany
+                      </p>
+                    </li>
+                  </ul>
+                  <h3 class="menu-card__heading">coffee + cocktail</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        Affogato<span class="menu-item__price">7</span>
+                      </h4>
+                      <p class="menu-item__text">
+                        Espresso with Vanilla ice cream. Add Baileys +4
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        Espresso Martini<span class="menu-item__price">11</span>
+                      </h4>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="menu-card__heading">ice cream</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <ul class="menu-item__flavours">
+                        <li>Chocolate</li>
+                        <li>Vanilla</li>
+                        <li>Salted Caramel</li>
+                        <li>Strawberry Sorbet</li>
+                      </ul>
+                      <p class="menu-item__text">
+                        Sheep milk-based ice cream, per scoop<span
+                          class="menu-item__price"
+                          >3</span
+                        >
+                      </p>
+                    </li>
+                  </ul>
+                  <h3 class="menu-card__heading">cheese platter</h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <p class="menu-item__text">
+                        A selection of Greek and local cheeses.
+                      </p>
+                      <ul class="menu-item__sizes">
+                        <li>Small<span class="menu-item__price">20</span></li>
+                        <li>Large<span class="menu-item__price">26</span></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="menu-card__heading">
+                    dessert wine <span class="menu-card__unit">60ml</span>
+                  </h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        2024 Liatiko Liastos, Lyrarakis<span
+                          class="menu-item__price"
+                          >9</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        Alagni, Heraklion, Crete, Liatiko
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        2023 Vin Doux du Soleil, Sclavos<span
+                          class="menu-item__price"
+                          >12</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        Kefalonia, Ionian Islands, Muscat
+                      </p>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        2015 Vinsanto First Release, Argyros Estate<span
+                          class="menu-item__price"
+                          >16</span
+                        >
+                      </h4>
+                      <p class="menu-item__text">
+                        PDO Vinsanto, Santorini, Assyrtiko, Aidani, Athiri
+                      </p>
+                    </li>
+                  </ul>
+                  <h3 class="menu-card__heading">
+                    greek spirits <span class="menu-card__unit">20ml</span>
+                  </h3>
+                  <ul class="menu-group__list">
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        Lyrarakis “Tsikoudia” Liatiko<span
+                          class="menu-item__price"
+                          >6</span
+                        >
+                      </h4>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        Toplou Monastery Aged “Tsikoudia” Bio<span
+                          class="menu-item__price"
+                          >9</span
+                        >
+                      </h4>
+                    </li>
+                    <li class="menu-item">
+                      <h4 class="menu-item__name">
+                        Metaxa 12, Brandy<span class="menu-item__price">8</span>
+                      </h4>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-
-        <img
-          alt=""
-          class="menu-group__wave"
-          src="assets/elements/estia-wave.png"
-        />
-      </section>
-
-      <!--========== DESSERTS ==========-->
-      <section class="menu-group" id="desserts">
-        <div class="wrapper menu-group__wrapper">
-          <div class="menu-group__head">
-            <h2 class="menu-group__title">desserts</h2>
-          </div>
-          <div class="menu-group__body">
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Tiramisu<span class="menu-item__price">11</span>
-                </h3>
-                <p class="menu-item__text">Greek coffee &amp; carob</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Galaktoboureko<span class="menu-item__price">11</span>
-                </h3>
-                <p class="menu-item__text">
-                  Caramelized pastry &amp; raki-honey syrup
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Chocolate mousse<span class="menu-item__price">11</span>
-                </h3>
-                <p class="menu-item__text">
-                  Waffle, strawberries &amp; dittany
-                </p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">ice cream</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <ul class="menu-item__flavours">
-                  <li>Chocolate</li>
-                  <li>Vanilla</li>
-                  <li>Salted Caramel</li>
-                  <li>Strawberry Sorbet</li>
-                </ul>
-                <p class="menu-item__text">
-                  Sheep milk-based ice cream, per scoop<span
-                    class="menu-item__price"
-                    >3</span
-                  >
-                </p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">cheese platter</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <p class="menu-item__text">
-                  A selection of Greek and local cheeses.
-                </p>
-                <ul class="menu-item__sizes">
-                  <li>Small<span class="menu-item__price">20</span></li>
-                  <li>Large<span class="menu-item__price">26</span></li>
-                </ul>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">dessert wine · <span class="menu-group__unit">60ml</span></h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  2024 Liatiko Liastos, Lyrarakis<span class="menu-item__price"
-                    >9</span
-                  >
-                </h3>
-                <p class="menu-item__text">Alagni, Heraklion, Crete, Liatiko</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  2023 Vin Doux du Soleil, Sclavos<span class="menu-item__price"
-                    >12</span
-                  >
-                </h3>
-                <p class="menu-item__text">Kefalonia, Ionian Islands, Muscat</p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  2015 Vinsanto First Release, Argyros Estate<span
-                    class="menu-item__price"
-                    >16</span
-                  >
-                </h3>
-                <p class="menu-item__text">
-                  PDO Vinsanto, Santorini, Assyrtiko, Aidani, Athiri
-                </p>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">greek spirits · <span class="menu-group__unit">20ml</span></h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Lyrarakis “Tsikoudia” Liatiko<span class="menu-item__price"
-                    >6</span
-                  >
-                </h3>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Toplou Monastery Aged “Tsikoudia” Bio<span
-                    class="menu-item__price"
-                    >9</span
-                  >
-                </h3>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Metaxa 12, Brandy<span class="menu-item__price">8</span>
-                </h3>
-              </li>
-            </ul>
-            <h3 class="menu-group__subtitle">coffee + cocktail</h3>
-            <ul class="menu-group__list">
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Affogato<span class="menu-item__price">7</span>
-                </h3>
-                <p class="menu-item__text">
-                  Espresso with Vanilla ice cream. Add Baileys +4
-                </p>
-              </li>
-              <li class="menu-item">
-                <h3 class="menu-item__name">
-                  Espresso Martini<span class="menu-item__price">11</span>
-                </h3>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <img
-          alt=""
-          class="menu-group__wave"
-          src="assets/elements/estia-wave.png"
-        />
-      </section>
+      </div>
 
       <!--========== MENU NOTE ==========-->
       <section class="menu-note">
-        <div class="wrapper">
+        <div class="wrapper menu-note__wrapper">
           <p class="menu-note__text">
             All prices are in Euro (€). Prices include Municipal taxes and
             V.A.T. Complaint form is available. (*) Frozen. We use olive oil for
@@ -755,78 +787,13 @@
         </div>
       </section>
 
-      <!--========== BOOK SECTION ==========-->
-      <section id="book" class="book">
-        <div class="wrapper book__wrapper">
-          <div class="book__info">
-            <h2 class="book__title">
-              Book<br />
-              a table
-            </h2>
-            <p class="book__text">Pick a day, bring your people.</p>
-            <div class="book__links">
-              <a class="button-main book__link" href="#">Reserve Online</a>
-              <a class="link-more book__phone" href="tel:+306970240215"
-                >Call 697 024 0215</a
-              >
-            </div>
-          </div>
-          <div class="book__image">
-            <img
-              class="book__img"
-              src="assets/images/book/table-steak-lobster.webp"
-              alt="Steak and lobster on a wooden board, shared by two guests at Estia"
-            />
-          </div>
-        </div>
-      </section>
-
-      <!--========== VISIT SECTION ==========-->
-      <section id="visit" class="visit">
-        <div class="visit__wrapper wrapper">
-          <h2 class="visit__title">Visit</h2>
-          <div class="visit__info">
-            <div class="visit__address">
-              <h3 class="visit__address-title">Address</h3>
-              <div class="visit__address-content">
-                <address class="visit__address-text">
-                  Omirou 17,<br />
-                  72100 Agios Nikolaos,<br />
-                  Crete
-                </address>
-                <a
-                  class="link-more visit__address-link"
-                  href="https://maps.app.goo.gl/X2wTBFj1Px79zTMM8"
-                  >Get Directions</a
-                >
-              </div>
-            </div>
-            <div class="visit__hours">
-              <h3 class="visit__hours-title">Opening Hours</h3>
-              <p class="visit__hours-text">Temporarily closed</p>
-            </div>
-            <div class="visit__phone">
-              <h3 class="visit__phone-title">Phone</h3>
-              <a class="visit__phone-link" href="tel:+306970240215"
-                >+30 697 024 0215</a
-              >
-            </div>
-            <div class="visit__email">
-              <h3 class="visit__email-title">Email</h3>
-              <a
-                class="visit__email-link"
-                href="mailto:estia.bar.kitchen@gmail.com"
-                >estia.bar.kitchen@gmail.com</a
-              >
-            </div>
-          </div>
-
-          <div class="visit__media">
-            <img
-              class="visit__media-img"
-              src="assets/images/visit/estia-sign-palm.webp"
-              alt=""
-            />
+      <!--========== BOOK LINE ==========-->
+      <section id="book" class="book-line">
+        <div class="wrapper book-line__wrapper">
+          <h2 class="book-line__title">Book a table</h2>
+          <div class="book-line__links">
+            <a class="button-main book-line__link" href="#">Reserve Online</a
+            ><a class="link-more" href="tel:+306970240215">Call 697 024 0215</a>
           </div>
         </div>
       </section>

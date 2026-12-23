@@ -3,7 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Estia Bar &amp; Kitchen</title>
+    <title>Estia Bar &amp; Kitchen, by Lake Voulismeni in Agios Nikolaos</title>
+    <meta
+      name="description"
+      content="Modern Greek and Mediterranean dining by Lake Voulismeni in Agios Nikolaos, Crete. Oysters, seafood, prime cuts, wines and cocktails."
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/Regarn-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/shared.css" />
     <link rel="stylesheet" href="assets/css/home.css" />
@@ -18,17 +29,16 @@
       }
     </script>
   </head>
-  <body>
+  <body id="top">
     <!--========== HEADER ==========-->
     <header class="header">
       <nav class="header__nav" aria-label="Main">
-        <a class="header__logo-link" href="index.html">
-          <img
+        <a class="header__logo-link" href="index.html"
+          ><img
             class="header__logo-img"
             src="assets/logo-full.svg"
             alt="Estia Bar &amp; Kitchen"
         /></a>
-
         <button
           class="header__toggle"
           type="button"
@@ -36,56 +46,43 @@
           aria-expanded="false"
           aria-controls="site-menu"
         >
-          <span class="header__toggle-line"></span>
-          <span class="header__toggle-line"></span>
-          <span class="header__toggle-line"></span>
+          <span class="header__toggle-line"></span
+          ><span class="header__toggle-line"></span
+          ><span class="header__toggle-line"></span>
         </button>
-
-        <a class="header__book link-more" href="#" aria-label="Book a table"
+        <a class="header__book link-more" href="#book" aria-label="Book a table"
           >Reserve</a
         >
-
         <div class="header__menu">
           <ul class="header__list" id="site-menu">
             <li class="header__list-item">
-              <a class="header__list-link" href="#restaurant">Restaurant</a>
+              <a class="header__list-link" href="restaurant.html">Restaurant</a>
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="#kitchen">Kitchen</a>
+              <a class="header__list-link" href="menu.html">Kitchen</a>
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="#oysters-bubbles"
+              <a class="header__list-link" href="oysters-bubbles.html"
                 >Oysters &amp; Bubbles</a
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="#steak-lobster"
+              <a class="header__list-link" href="steak-lobster.html"
                 >Steak &amp; Lobster</a
               >
             </li>
             <li class="header__list-item">
-              <a class="header__list-link" href="#cellar-bar"
-                >Cellar &amp; Bar</a
+              <a class="header__list-link" href="wines-bar.html"
+                >Wines &amp; Bar</a
               >
             </li>
             <li class="header__list-item">
               <a class="header__list-link" href="#visit">Visit</a>
             </li>
-            <li class="header__list-item header__list-item--lang">
-              <button
-                class="header__lang"
-                type="button"
-                data-lang="en"
-                aria-label="Language: English. Switch to Greek"
-              >
-                <span class="header__lang-option" aria-hidden="true">En</span>
-                <span class="header__lang-option" aria-hidden="true">El</span>
-              </button>
-            </li>
           </ul>
           <div class="header__right">
             <div class="header__button">
-              <a class="link-more" href="#">Reserve</a>
+              <a class="link-more" href="#book">Reserve</a>
             </div>
           </div>
         </div>
@@ -162,10 +159,10 @@
         </h1>
         <img
           class="hero__photo"
-          src="assets/images/new-images/kk-image-2.webp"
+          src="assets/images/home/hero-lake-tables.webp"
           width="2400"
-          height="1315"
-          alt="The bar at Estia Bar &amp; Kitchen"
+          height="1600"
+          alt="Tables set beside Lake Voulismeni at Estia Bar &amp; Kitchen"
           fetchpriority="high"
         />
         <div class="hero__side">
@@ -174,263 +171,280 @@
           </p>
           <div class="hero__actions">
             <a class="link-more" href="menu.html">View menu</a>
-            <a class="link-more" href="#">Get Directions</a>
+            <a
+              class="link-more"
+              href="https://maps.app.goo.gl/X2wTBFj1Px79zTMM8"
+              >Get Directions</a
+            >
           </div>
         </div>
       </section>
+
       <!--========== RESTAURANT TEASER ==========-->
       <section
         id="restaurant"
         class="restaurant-teaser"
         aria-labelledby="restaurant-title"
       >
-        <div class="wrapper restaurant-teaser__wrapper">
-          <div class="restaurant-teaser__intro">
-            <h2 id="restaurant-title" class="restaurant-teaser__title">
-              The<br />
-              Restaurant
-            </h2>
+        <div class="restaurant-teaser__wrapper">
+          <h2 id="restaurant-title" class="restaurant-teaser__title">
+            The<br />Restaurant
+          </h2>
+          <img
+            class="restaurant-teaser__img restaurant-teaser__img--small"
+            src="assets/images/home/interior-lake-view.webp"
+            width="1600"
+            height="1064"
+            alt="Cushioned benches and woven chairs beside the lake"
+            loading="lazy"
+          />
+          <div class="restaurant-teaser__info">
             <p class="restaurant-teaser__text">
               In ancient Greece, Estia was the goddess of the hearth,
               symbolizing warmth and hospitality.
             </p>
-
             <a class="restaurant-teaser__link link-more" href="restaurant.html"
               >open the chapter</a
             >
           </div>
-
           <img
-            class="restaurant-teaser__img"
-            src="assets/images/restaurant/kk-image-8.webp"
+            class="restaurant-teaser__img restaurant-teaser__img--tall"
+            src="assets/images/home/waiter-facing-lake.webp"
+            width="1400"
+            height="1865"
+            alt="A waiter in an Estia shirt carries a plate along the lake"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="restaurant-teaser__dancers" aria-hidden="true">
+          <img
+            class="restaurant-teaser__dancer"
+            src="assets/elements/estia-dancer-1.webp"
+            width="265"
+            height="360"
+            loading="lazy"
             alt=""
           />
-
-          <div class="restaurant-teaser__dancers" aria-hidden="true">
-            <img
-              class="restaurant-teaser__dancer"
-              src="assets/elements/estia-dancer-1.webp"
-              width="265"
-              height="360"
-              loading="lazy"
-              alt=""
-            />
-            <img
-              class="restaurant-teaser__dancer"
-              src="assets/elements/estia-dancer-2.webp"
-              width="243"
-              height="360"
-              loading="lazy"
-              alt=""
-            />
-            <img
-              class="restaurant-teaser__dancer"
-              src="assets/elements/estia-dancer-3.webp"
-              width="374"
-              height="360"
-              loading="lazy"
-              alt=""
-            />
-            <img
-              class="restaurant-teaser__dancer"
-              src="assets/elements/estia-dancer-4.webp"
-              width="462"
-              height="360"
-              loading="lazy"
-              alt=""
-            />
-          </div>
+          <img
+            class="restaurant-teaser__dancer"
+            src="assets/elements/estia-dancer-2.webp"
+            width="243"
+            height="360"
+            loading="lazy"
+            alt=""
+          />
+          <img
+            class="restaurant-teaser__dancer"
+            src="assets/elements/estia-dancer-3.webp"
+            width="374"
+            height="360"
+            loading="lazy"
+            alt=""
+          />
+          <img
+            class="restaurant-teaser__dancer"
+            src="assets/elements/estia-dancer-4.webp"
+            width="462"
+            height="360"
+            loading="lazy"
+            alt=""
+          />
         </div>
       </section>
 
       <!--========== KITCHEN ==========-->
       <section id="kitchen" class="kitchen">
-        <div class="wrapper kitchen__wrapper">
-          <div class="kitchen__text"></div>
-          <h2 class="kitchen__title">
-            The<br />
-            Kitchen
-          </h2>
-          <!--<img
-            class="estia-verse-crete"
-            src="assets/elements/estia-verse-crete.svg"
-            alt=""
-          />-->
-
-          <ul class="kitchen__list">
-            <li class="kitchen__item">
-              <a class="kitchen__link" href="#appetizers">Appetizers</a>
-            </li>
-            <li class="kitchen__item">
-              <a class="kitchen__link" href="#meze">Meze</a>
-            </li>
-            <li class="kitchen__item">
-              <a class="kitchen__link" href="#salads">Salads</a>
-            </li>
-            <li class="kitchen__item">
-              <a class="kitchen__link" href="#pasta-risotto"
-                >Pasta &amp; Risotto</a
-              >
-            </li>
-            <li class="kitchen__item">
-              <a class="kitchen__link" href="#main">Main</a>
-            </li>
-            <li class="kitchen__item">
-              <a class="kitchen__link" href="#desserts">Desserts</a>
-            </li>
-          </ul>
-          <div class="kitchen__images">
-            <figure class="kitchen__figure kitchen__figure--tall">
-              <img
-                class="kitchen__image"
-                src="assets/images/kitchen/olive-oil-pour-reflection.webp"
-                alt=""
-              />
-              <figcaption class="kitchen__caption">
-                Bread. Olive. Sea.
-              </figcaption>
-            </figure>
-            <figure class="kitchen__figure kitchen__figure--small">
-              <img
-                class="kitchen__image"
-                src="assets/images/kitchen/crudo-rope-edge.webp"
-                alt=""
-              />
-              <figcaption class="kitchen__caption">
-                Sea bass ceviche.
-              </figcaption>
-            </figure>
+        <div class="kitchen__wrapper">
+          <figure class="kitchen__figure kitchen__figure--tall">
+            <img
+              class="kitchen__image"
+              src="assets/images/home/olive-oil-pour.webp"
+              width="1300"
+              height="1731"
+              alt="Olive oil poured into a bowl beside fresh bread, the lake behind"
+              loading="lazy"
+            />
+          </figure>
+          <div class="kitchen__info">
+            <h2 class="kitchen__title">The<br />Kitchen</h2>
+            <ul class="kitchen__list rows">
+              <li class="rows__item">
+                <a class="rows__link" href="menu.html#appetizers">Appetizers</a>
+              </li>
+              <li class="rows__item">
+                <a class="rows__link" href="menu.html#meze">Meze</a>
+              </li>
+              <li class="rows__item">
+                <a class="rows__link" href="menu.html#salads">Salads</a>
+              </li>
+              <li class="rows__item">
+                <a class="rows__link" href="menu.html#pasta"
+                  >Pasta &amp; Risotto</a
+                >
+              </li>
+              <li class="rows__item">
+                <a class="rows__link" href="menu.html#main-dishes">Main</a>
+              </li>
+              <li class="rows__item">
+                <a class="rows__link" href="menu.html#desserts">Desserts</a>
+              </li>
+            </ul>
+            <a class="kitchen__menu-link link-more" href="menu.html"
+              >View the menu</a
+            >
           </div>
+          <figure class="kitchen__figure kitchen__figure--small">
+            <img
+              class="kitchen__image"
+              src="assets/images/home/sea-bass-ceviche.webp"
+              width="1000"
+              height="751"
+              alt=""
+              loading="lazy"
+            />
+            <figcaption class="kitchen__caption">Sea bass ceviche.</figcaption>
+          </figure>
         </div>
       </section>
 
       <!--========== OYSTERS & BUBBLES ==========-->
       <section id="oysters-bubbles" class="oysters-bubbles">
-        <div class="wrapper oysters-bubbles__wrapper">
-          <img
-            class="oysters-bubbles__img"
-            src="assets/images/oyster_bubbles/oysters.webp"
-            alt=""
-          />
-
-          <div class="oysters-bubbles__info">
+        <img
+          class="oysters-bubbles__img"
+          src="assets/images/home/oyster-in-hand.webp"
+          width="1802"
+          height="2400"
+          alt="A hand holding a fresh oyster"
+          loading="lazy"
+        />
+        <div class="oysters-bubbles__info">
+          <div class="oysters-bubbles__head">
             <p class="oysters-bubbles__kicker kicker">ice. salt. fizz.</p>
-            <h2 class="oysters-bubbles__title">
-              Oysters<br />
-              <span class="oysters-bubbles__amp">&amp;</span> Bubbles
-            </h2>
-            <p class="oysters-bubbles__text">
-              Raw from the ice, with a pearl of caviar and a cold glass of
-              Champagne.
-            </p>
-            <ul class="oysters-bubbles__list">
-              <li class="oysters-bubbles__item">
-                Pacific oysters, Champagne vinaigrette
-              </li>
-              <li class="oysters-bubbles__item">Antonius Oscietra caviar</li>
-              <li class="oysters-bubbles__item">
-                Drappier Carte d&rsquo;Or Brut NV
-              </li>
-            </ul>
-
-            <a
-              class="oysters-bubbles__link link-more"
-              href="oysters-bubbles.html"
-              >Open the page</a
-            >
+            <h2 class="oysters-bubbles__title">Oysters<br />&amp; Bubbles</h2>
           </div>
+          <ul class="oysters-bubbles__list rows">
+            <li class="rows__item">
+              <a class="rows__link" href="oysters-bubbles.html#oysters"
+                >Pacific oysters</a
+              >
+            </li>
+            <li class="rows__item">
+              <a class="rows__link" href="oysters-bubbles.html#caviar-bubbles"
+                >Oscietra caviar</a
+              >
+            </li>
+            <li class="rows__item">
+              <a class="rows__link" href="oysters-bubbles.html#caviar-bubbles"
+                >Drappier Carte d’Or</a
+              >
+            </li>
+          </ul>
+          <a class="oysters-bubbles__link link-more" href="oysters-bubbles.html"
+            >Open the page</a
+          >
         </div>
       </section>
 
-      <!--========== STEAK & LOBSTERS ==========-->
+      <!--========== STEAK & LOBSTER ==========-->
       <section id="steak-lobster" class="steak-lobsters">
-        <div class="wrapper steak-lobsters__wrapper">
+        <div class="steak-lobsters__wrapper">
+          <img
+            class="steak-lobsters__img steak-lobsters__img--small"
+            src="assets/images/home/lobster-grill.webp"
+            width="600"
+            height="799"
+            alt="Lobster under the lamp of the grill"
+            loading="lazy"
+          />
           <div class="steak-lobsters__info">
             <p class="steak-lobsters__kicker kicker">fire. carve. crack.</p>
             <h2 class="steak-lobsters__title">
-              <span class="steak-lobsters__title-lobster">Lobster</span><br />
-              <span class="steak-lobsters__amp">&amp;</span> Prime Cuts
+              Lobster<br /><span class="steak-lobsters__amp">&amp;</span> Prime
+              Cuts
             </h2>
-
-            <ul class="steak-lobsters__list">
-              <li class="steak-lobsters__item">
-                Flat iron tagliata, dry aged Aberdeen Angus
+            <ul class="steak-lobsters__list rows">
+              <li class="rows__item">
+                <a class="rows__link" href="steak-lobster.html#cut"
+                  >Flat iron tagliata</a
+                >
               </li>
-              <li class="steak-lobsters__item">Whole grilled lobster</li>
-              <li class="steak-lobsters__item">Surf + turf, for sharing</li>
+              <li class="rows__item">
+                <a class="rows__link" href="steak-lobster.html#lobster"
+                  >Whole grilled lobster</a
+                >
+              </li>
+              <li class="rows__item">
+                <a class="rows__link" href="steak-lobster.html#surf-turf"
+                  >Surf + turf</a
+                >
+              </li>
             </ul>
-
             <a class="steak-lobsters__link link-more" href="steak-lobster.html"
               >Open the page</a
             >
           </div>
-
           <img
-            class="steak-lobsters__img"
-            src="assets/images/book/table-steak-lobster.webp"
-            alt=""
+            class="steak-lobsters__img steak-lobsters__img--tall"
+            src="assets/images/home/table-steak-lobster.webp"
+            width="1600"
+            height="900"
+            alt="Steak and lobster tail on a wooden board, seen from above"
+            loading="lazy"
           />
         </div>
       </section>
 
-      <!--========== CELLAR & BAR ==========-->
-      <section id="cellar-bar" class="cellar-bar">
-        <div class="wrapper cellar-bar__wrapper">
-          <h2 class="cellar-bar__title">
-            Cellar <br /><span class="cellar-bar__amp">&amp;</span> Bar
-          </h2>
-
-          <div class="cellar-bar__cards">
-            <article class="cellar-bar__cellar">
-              <img
-                class="cellar-bar__img"
-                src="assets/images/cellar/white-wine-pour-lake.webp"
-                alt="White wine being poured at a table beside Lake Voulismeni"
-                width="1100"
-                height="1465"
-                loading="lazy"
-              />
-              <h3 class="cellar-bar__subtitle">Cellar</h3>
-              <p class="cellar-bar__text">
+      <!--========== WINES & BAR ==========-->
+      <section id="wines-bar" class="wines-bar" aria-label="Wines and bar">
+        <div class="wrapper wines-bar__wrapper">
+          <article class="wines-bar__card">
+            <img
+              class="wines-bar__img wines-bar__img--wines"
+              src="assets/images/home/white-wine-pour.webp"
+              width="1300"
+              height="1731"
+              alt="White wine being poured at a table beside Lake Voulismeni"
+              loading="lazy"
+            />
+            <h2 class="wines-bar__title">The<br />Wines</h2>
+            <div class="wines-bar__info">
+              <p class="wines-bar__text">
                 Champagne, Greek sparkling and sweet wines from Crete, Kefalonia
                 and Santorini.
               </p>
-              <a class="cellar-bar__link link-more" href="cellar.html"
-                >Open the cellar</a
+              <a class="wines-bar__link link-more" href="wines-bar.html#wines"
+                >Open the wines</a
               >
-            </article>
+            </div>
+          </article>
 
-            <!-- <img
-            class="cellar-bar__vessels"
-            src="assets/elements/vessels.svg"
-            alt=""
-          />-->
-
-            <article class="cellar-bar__bar">
-              <img
-                class="cellar-bar__img"
-                src="assets/images/bar/cocktail-cushion-lake.webp"
-                alt="A tall iced cocktail with lime on a table of small plates by the lake"
-                width="1800"
-                height="2400"
-                loading="lazy"
-              />
-              <h3 class="cellar-bar__subtitle">Bar</h3>
-              <p class="cellar-bar__text">
+          <article class="wines-bar__card">
+            <img
+              class="wines-bar__img"
+              src="assets/images/home/cocktail-lake.webp"
+              width="1300"
+              height="1733"
+              alt="A tall iced cocktail with lime on a table of small plates by the lake"
+              loading="lazy"
+            />
+            <h2 class="wines-bar__title">The<br />Bar</h2>
+            <div class="wines-bar__info">
+              <p class="wines-bar__text">
                 Cocktails, Greek spirits and long drinks, a few steps from the
                 water.
               </p>
-              <a class="cellar-bar__link link-more" href="bar.html"
+              <a class="wines-bar__link link-more" href="wines-bar.html#bar"
                 >Open the bar</a
               >
-            </article>
-          </div>
+            </div>
+          </article>
         </div>
       </section>
 
       <!--========== BOOK SECTION ==========-->
       <section id="book" class="book">
-        <div class="wrapper book__wrapper">
+        <div class="book__wrapper">
           <div class="book__info">
             <h2 class="book__title">
               Book<br />
@@ -447,8 +461,11 @@
           <div class="book__image">
             <img
               class="book__img"
-              src="assets/images/book/table-steak-lobster.webp"
-              alt="Steak and lobster on a wooden board, shared by two guests at Estia"
+              src="assets/images/home/table-cheers.webp"
+              width="2200"
+              height="1238"
+              alt="Two guests raise glasses of red wine over a shared board of steak and lobster"
+              loading="lazy"
             />
           </div>
         </div>
@@ -456,26 +473,27 @@
 
       <!--========== VISIT SECTION ==========-->
       <section id="visit" class="visit">
-        <div class="visit__wrapper wrapper">
+        <div class="visit__wrapper">
+          <div class="visit__media">
+            <img
+              class="visit__img"
+              src="assets/images/home/entrance-sign-palm.webp"
+              width="1300"
+              height="1731"
+              alt="The Estia sign under a palm tree, on the lakefront"
+              loading="lazy"
+            />
+          </div>
           <h2 class="visit__title">Visit</h2>
           <div class="visit__info">
             <div class="visit__address">
               <h3 class="visit__address-title">Address</h3>
-              <div class="visit__address-content">
-                <address class="visit__address-text">
-                  Omirou 17,<br />
-                  72100 Agios Nikolaos,<br />
-                  Crete
-                </address>
-                <a
-                  class="link-more visit__address-link"
-                  href="https://maps.app.goo.gl/X2wTBFj1Px79zTMM8"
-                  >Get Directions</a
-                >
-              </div>
+              <address class="visit__address-text">
+                Omirou 17,<br />72100 Agios Nikolaos, Crete
+              </address>
             </div>
             <div class="visit__hours">
-              <h3 class="visit__hours-title">Opening Hours</h3>
+              <h3 class="visit__hours-title">Opening hours</h3>
               <p class="visit__hours-text">Temporarily closed</p>
             </div>
             <div class="visit__phone">
@@ -492,14 +510,11 @@
                 >estia.bar.kitchen@gmail.com</a
               >
             </div>
-          </div>
-
-          <div class="visit__media">
-            <img
-              class="visit__media-img"
-              src="assets/images/visit/estia-sign-palm.webp"
-              alt=""
-            />
+            <a
+              class="visit__directions link-more"
+              href="https://maps.app.goo.gl/X2wTBFj1Px79zTMM8"
+              >Get Directions</a
+            >
           </div>
         </div>
       </section>
